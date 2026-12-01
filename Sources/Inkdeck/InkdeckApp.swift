@@ -32,6 +32,23 @@ private struct InkdeckCommands: Commands {
     var commands: AppCommands
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Проверить обновления…") {
+                if let url = URL(string: "https://github.com/kwinkich/inkdeck/releases/latest") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
+            Button("Сайт и документация") {
+                if let url = URL(string: "https://kwinkich.github.io/inkdeck/") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
+            Button("Сообщить о проблеме…") {
+                if let url = URL(string: "https://github.com/kwinkich/inkdeck/issues") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
+        }
         CommandGroup(replacing: .newItem) {
             Button("Добавить книги…") { library.pickBooks() }
                 .keyboardShortcut("o")

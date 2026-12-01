@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Inkdeck</title>
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="mark">INKDECK</div>
+      <nav class="nav">
+        <a href="./">Home</a>
+        <a href="install.html" aria-current="page">Install</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="lang">
+        <a href="../install.html">RU</a>
+        <a href="install.html" aria-current="page">EN</a>
+      </div>
+    </header>
+    <h1>Why macOS complains</h1>
+    <p class="lede">Inkdeck is not signed with Apple Developer ID. The package is built locally and given away for free. Gatekeeper does not know the developer, so the first launch is blocked.</p>
+    <section class="cols">
+      <div>
+        <h2>HOW TO OPEN</h2>
+        <ul>
+          <li>Download Inkdeck-1.0.0-universal.pkg</li>
+          <li>In Finder: right-click the file → Open</li>
+          <li>Confirm in the dialog</li>
+          <li>If it still blocks: Settings → Privacy &amp; Security → Open Anyway</li>
+        </ul>
+      </div>
+      <div>
+        <h2>CHECK</h2>
+        <ul>
+          <li>macOS 14+, Apple Silicon or Intel</li>
+          <li>Installer SHA-256:<br><code>42464704e1de7d56298fdc4f69560107aa004db64ad185208e4d2f67a62d4b4f</code></li>
+          <li>Source is on GitHub. Build it yourself with <code>bash scripts/build-app.sh</code></li>
+        </ul>
+      </div>
+    </section>
+    <p class="meta"><a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/latest/download/Inkdeck-1.0.0-universal.pkg">Download 1.0.0</a></p>
+    <footer class="foot"><a href="./">← Home</a></footer>
+  </div>
+</body>
+</html>
