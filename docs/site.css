@@ -63,7 +63,7 @@ h1 {
   line-height: 1.15;
   letter-spacing: -0.03em;
   margin: 0 0 16px;
-  max-width: 16ch;
+  max-width: 22ch;
 }
 
 .lede { color: var(--muted); max-width: 46ch; margin: 0 0 28px; }
