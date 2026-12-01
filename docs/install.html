@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Установка Inkdeck</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="mark">INKDECK</div>
+      <nav class="nav">
+        <a href="./">Главная</a>
+        <a href="install.html" aria-current="page">Установка</a>
+        <a href="privacy.html">Приватность</a>
+      </nav>
+      <div class="lang">
+        <a href="install.html" aria-current="page">RU</a>
+        <a href="en/install.html">EN</a>
+      </div>
+    </header>
+    <h1>Почему macOS ругается</h1>
+    <p class="lede">Inkdeck не подписан в Apple Developer Program. Это не вирус и не обход магазина — пакет собран на этом Mac и выкладывается бесплатно. Gatekeeper не знает разработчика и блокирует первый запуск.</p>
+    <section class="cols">
+      <div>
+        <h2>КАК ОТКРЫТЬ</h2>
+        <ul>
+          <li>Скачай Inkdeck-1.0.0-universal.pkg</li>
+          <li>В Finder: правый клик по файлу → «Открыть»</li>
+          <li>Подтверди открытие в диалоге</li>
+          <li>Если система всё равно стопит: Настройки → Конфиденциальность и безопасность → «Открыть в любом случае»</li>
+        </ul>
+      </div>
+      <div>
+        <h2>ПРОВЕРКА</h2>
+        <ul>
+          <li>macOS 14 или новее, Apple Silicon или Intel</li>
+          <li>SHA-256 установщика:<br><code>42464704e1de7d56298fdc4f69560107aa004db64ad185208e4d2f67a62d4b4f</code></li>
+          <li>Исходники на GitHub, можно собрать самому: <code>bash scripts/build-app.sh</code></li>
+        </ul>
+      </div>
+    </section>
+    <p class="meta"><a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/latest/download/Inkdeck-1.0.0-universal.pkg">Скачать 1.0.0</a></p>
+    <footer class="foot"><a href="./">← На главную</a></footer>
+  </div>
+</body>
+</html>

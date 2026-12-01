@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0">
+  <description>
+    <title-info>
+      <genre>prose_classic</genre>
+      <author><first-name>Александр</first-name><last-name>Пушкин</last-name></author>
+      <book-title>Евгений Онегин</book-title>
+      <date value="1833">1833</date>
+      <lang>ru</lang>
+    </title-info>
+    <document-info>
+      <author><nickname>Inkdeck</nickname></author>
+      <program-used>Inkdeck demo library</program-used>
+      <date value="2026-12-01">2026</date>
+      <id>b1f4e768-0026-5898-b50e-baae1756d3a2</id>
+      <version>1.0</version>
+    </document-info>
+  </description>
+  <body><section><title><p>Глава первая</p></title><p>Мой дядя самых честных правил, / Когда не в шутку занемог, / Он уважать себя заставил / И лучше выдумать не мог.</p><p>Его пример другим наука; / Но, боже мой, какая скука / С больным сидеть и день и ночь, / Не отходя ни шагу прочь!</p></section><section><title><p>Глава вторая</p></title><p>Деревня, где скучал Евгений, / Была прелестный уголок; / Там друг невинных наслаждений / Благословить бы небо мог.</p><p>Онегин жил анахоретом; / В седьмом часу вставал он летом / И отправлялся налегке / К бегущей под горой реке.</p></section></body>
+</FictionBook>
