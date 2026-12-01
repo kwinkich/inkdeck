@@ -21,29 +21,30 @@
         <a href="en/install.html">EN</a>
       </div>
     </header>
-    <h1>Почему macOS ругается</h1>
-    <p class="lede">Inkdeck не подписан в Apple Developer Program. Это не вирус и не обход магазина — пакет собран на этом Mac и выкладывается бесплатно. Gatekeeper не знает разработчика и блокирует первый запуск.</p>
+    <h1>macOS не пускает установщик</h1>
+    <p class="lede">Я не покупал аккаунт разработчика за 99 долларов. Система пишет, что разработчик неизвестен. Это не вирус, просто нет печати Apple.</p>
     <section class="cols">
       <div>
-        <h2>КАК ОТКРЫТЬ</h2>
+        <h2>Как открыть</h2>
         <ul>
           <li>Скачай Inkdeck-1.0.0-universal.pkg</li>
-          <li>В Finder: правый клик по файлу → «Открыть»</li>
-          <li>Подтверди открытие в диалоге</li>
-          <li>Если система всё равно стопит: Настройки → Конфиденциальность и безопасность → «Открыть в любом случае»</li>
+          <li>В Finder правый клик → «Открыть»</li>
+          <li>Подтверди в окне</li>
+          <li>Если опять стопит: Настройки → Конфиденциальность и безопасность → «Открыть в любом случае»</li>
         </ul>
       </div>
       <div>
-        <h2>ПРОВЕРКА</h2>
+        <h2>Проверка</h2>
         <ul>
-          <li>macOS 14 или новее, Apple Silicon или Intel</li>
-          <li>SHA-256 установщика:<br><code>42464704e1de7d56298fdc4f69560107aa004db64ad185208e4d2f67a62d4b4f</code></li>
-          <li>Исходники на GitHub, можно собрать самому: <code>bash scripts/build-app.sh</code></li>
+          <li>Нужен macOS 14+, Silicon или Intel</li>
+          <li>SHA-256:<br><code>42464704e1de7d56298fdc4f69560107aa004db64ad185208e4d2f67a62d4b4f</code></li>
+          <li>Код на GitHub. Собрать самому: <code>bash scripts/build-app.sh</code></li>
         </ul>
       </div>
     </section>
     <p class="meta"><a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/latest/download/Inkdeck-1.0.0-universal.pkg">Скачать 1.0.0</a></p>
-    <footer class="foot"><a href="./">← На главную</a></footer>
+    <footer class="foot"><a href="./">На главную</a></footer>
   </div>
+  <script src="snow.js"></script>
 </body>
 </html>

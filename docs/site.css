@@ -23,18 +23,13 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--type); outline-
   position: relative;
 }
 
-.snow {
+#ascii-snow {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.18;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, var(--type), transparent),
-    radial-gradient(1px 1px at 38% 72%, var(--muted), transparent),
-    radial-gradient(1px 1px at 71% 24%, var(--type), transparent),
-    radial-gradient(1px 1px at 88% 61%, var(--muted), transparent),
-    radial-gradient(1px 1px at 54% 41%, var(--type), transparent);
 }
 
 .page > * { position: relative; z-index: 1; }
@@ -175,5 +170,5 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snow { display: none; }
+  #ascii-snow { display: none; }
 }
