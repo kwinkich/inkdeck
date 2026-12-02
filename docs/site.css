@@ -56,6 +56,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--type); outline-
   align-items: start;
   margin-bottom: 56px;
 }
+.desk > div { min-width: 0; }
+.desk .meta code { overflow-wrap: anywhere; }
 
 h1 {
   font-size: clamp(28px, 4vw, 44px);
@@ -176,6 +178,10 @@ h1 {
   .desk, .cols { grid-template-columns: 1fr; }
   .top { grid-template-columns: 1fr; }
   .lang, .nav { margin-left: 0; }
+}
+
+@media (max-width: 500px) {
+  .desk h1 { font-size: clamp(20px, 5.7vw, 28px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
