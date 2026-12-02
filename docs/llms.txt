@@ -1,0 +1,36 @@
+# Inkdeck
+
+> Inkdeck is a free, open-source reader for macOS 14+ that keeps books, highlights, and notes in one place. It opens EPUB, FB2, PDF, and DOCX. Books and notes stay on the Mac: no account, no subscription, no telemetry.
+
+## Key facts
+
+- Platform: macOS 14 or later, Universal 2 (Apple Silicon and Intel).
+- Formats: EPUB (EPUB 2), FB2, PDF (via PDFKit), DOCX (read-only).
+- Features: shelf with covers and reading progress, five highlight colors, notes attached to passages, bookmarks, in-book search, library-wide search, collections, Reader’s Desk, notes map, Markdown/TXT/JSON export.
+- Storage: `~/Library/Application Support/Inkdeck/`. Source files are not modified.
+- License: MIT. Source: https://github.com/kwinkich/inkdeck
+- Price: free. No account, no subscription, no in-app telemetry.
+- Limitations: no DRM removal, no OCR, no Windows or Linux build, unsigned installer (right-click → Open on first launch), complex DOCX/FB2 layouts may differ.
+
+## Pages
+
+- Home: https://inkdeck.space/en/
+- Install: https://inkdeck.space/en/install.html
+- Guides: https://inkdeck.space/en/guides/
+- EPUB reader for Mac: https://inkdeck.space/en/guides/epub-reader-for-mac.html
+- PDF reader for Mac: https://inkdeck.space/en/guides/pdf-reader-for-mac.html
+- FB2 reader for Mac: https://inkdeck.space/en/guides/fb2-reader-for-mac.html
+- Press kit: https://inkdeck.space/en/press/
+- Privacy: https://inkdeck.space/en/privacy.html
+- Download: https://github.com/kwinkich/inkdeck/releases/latest
+
+## What Inkdeck is not
+
+- Not a bookstore or a library service.
+- Not a DRM tool.
+- Not a cloud notes app.
+- Not a PDF editor for forms, redaction, or freehand drawing.
+
+## Contact
+
+- Author: kwinkich, https://github.com/kwinkich
