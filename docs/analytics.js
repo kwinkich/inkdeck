@@ -81,13 +81,13 @@
     notice.setAttribute("aria-label", ru ? "Настройки аналитики" : "Analytics preferences");
     notice.innerHTML = ru
       ? `<p>Разрешить аналитику сайта? Она помогает понять, откуда приходят читатели и что они скачивают.
-           <a href="/privacy.html#website-analytics">Подробнее</a></p>
+           <a href="/ru/privacy.html#website-analytics">Подробнее</a></p>
          <div class="actions">
            <button class="btn" type="button" value="denied">Не разрешать</button>
            <button class="btn" type="button" value="granted">Разрешить</button>
          </div>`
       : `<p>Allow website analytics? It helps us see where readers come from and what they download.
-           <a href="/en/privacy.html#website-analytics">Learn more</a></p>
+           <a href="/privacy.html#website-analytics">Learn more</a></p>
          <div class="actions">
            <button class="btn" type="button" value="denied">Don’t allow</button>
            <button class="btn" type="button" value="granted">Allow</button>
