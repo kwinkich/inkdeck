@@ -7,6 +7,7 @@ struct ReaderView: View {
     @Binding var readingFocus: Bool
     var requestedNote: NoteDestination?
     var searchIsOpen = false
+    var showShortcuts: (() -> Void)? = nil
     var back: () -> Void
     @AppStorage(PaperTheme.storageKey) private var paperTheme: PaperTheme = .light
     @State private var handle = SurfaceHandle()
@@ -73,7 +74,7 @@ struct ReaderView: View {
             }
         }
         .background {
-            ReadingKeys(inFocusMode: readingFocus,
+            ReadingKeys(scope: .reader, inFocusMode: readingFocus,
                         blocked: searchIsOpen || draft != nil || highlightDraft != nil ||
                             showingLocationPicker || showingBookSearch || showingTextLayout || showingDesk ||
                             toDelete != nil || library.message != nil,
@@ -182,6 +183,7 @@ struct ReaderView: View {
                 .buttonStyle(DeckButton())
                 .keyboardShortcut("[", modifiers: .command)
                 .help(L10n.text("Назад к полке (⌘[)"))
+                .fixedSize()
             VStack(alignment: .leading, spacing: 3) {
                 Text(book.title)
                     .font(.system(size: 15, weight: .semibold))
@@ -198,11 +200,13 @@ struct ReaderView: View {
                 .help(paperTheme == .night ? L10n.text("Включить светлую бумагу") : L10n.text("Включить ночную бумагу"))
                 .accessibilityLabel(L10n.text("Ночная бумага"))
                 .accessibilityAddTraits(paperTheme == .night ? .isSelected : [])
+                .fixedSize()
             if book.format != .pdf {
                 Button("Aa") { showingTextLayout = true }
                     .buttonStyle(DeckButton())
                     .help(L10n.text("Настройки текста этой книги"))
                     .accessibilityLabel(L10n.text("Настройки текста"))
+                    .fixedSize()
                     .popover(isPresented: $showingTextLayout) {
                         TextLayoutEditor(layout: book.textLayout ?? .standard) { layout in
                             library.saveTextLayout(layout, for: book)
@@ -213,20 +217,31 @@ struct ReaderView: View {
             Button(L10n.text("Фокус")) { readingFocus.toggle() }
                 .buttonStyle(DeckButton())
                 .help(L10n.text("Только текст (F); выйти — Esc"))
+                .fixedSize()
             Button(L10n.text("Стол")) { showingDesk = true }
                 .buttonStyle(DeckButton())
                 .help(L10n.text("Стол читателя (⌘⇧D)"))
                 .accessibilityLabel(L10n.text("Стол читателя"))
+                .fixedSize()
+            if let showShortcuts {
+                Button("⌨", action: showShortcuts)
+                    .buttonStyle(DeckButton())
+                    .help(L10n.text("Горячие клавиши"))
+                    .accessibilityLabel(L10n.text("Горячие клавиши"))
+                    .fixedSize()
+            }
             Button { showingNotes.toggle() } label: {
                 Text(L10n.text("Поля: %@", String(describing: book.notes.count)))
             }
             .buttonStyle(DeckButton())
             .keyboardShortcut("n", modifiers: [.command, .shift])
             .help(L10n.text("Показать / скрыть заметки (⌘⇧N)"))
+            .fixedSize()
             Button(action: pickHighlight) { Text(L10n.text("Выделить")) }
                 .buttonStyle(DeckButton())
                 .keyboardShortcut("h", modifiers: [.command, .shift])
                 .help(L10n.text("Выделить выбранный текст цветом (⇧⌘H)"))
+                .fixedSize()
                 .popover(item: $highlightDraft) { note in
                     VStack(alignment: .leading, spacing: 10) {
                         Text(L10n.text("Цвет выделения"))
@@ -246,6 +261,7 @@ struct ReaderView: View {
                 .buttonStyle(DeckButton(strong: true))
                 .keyboardShortcut("n")
                 .help(L10n.text("Новая заметка или цитата из выделения (⌘N)"))
+                .fixedSize()
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 11)
@@ -466,6 +482,7 @@ struct ReaderView: View {
     private func perform(_ action: ReadingKeys.Action) {
         switch action {
         case .toggleFocus: readingFocus.toggle()
+        case .leaveFocus: readingFocus = false
         case .step(let direction): step(direction)
         case .scroll(let direction): scrollScreen(direction)
         case .first: jumpFromReading(to: ReadingPosition())
@@ -473,9 +490,14 @@ struct ReaderView: View {
         case .goToLocation: showLocationPicker()
         case .find: showBookSearch()
         case .returnToReading: returnToReading()
-        case .resume: break
         case .desk: showingDesk = true
         case .bookmark: toggleBookmark()
+        case .backToShelf: backToShelf()
+        case .note: addNote()
+        case .highlight: pickHighlight()
+        case .toggleNotes: showingNotes.toggle()
+        case .shiftNote(let direction): shiftNote(direction)
+        default: break
         }
     }
 
