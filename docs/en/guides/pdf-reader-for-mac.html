@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Reader for Mac with Highlights and Notes — Inkdeck Guide</title>
+  <meta name="description" content="How to read and annotate PDFs on a Mac. Compare Preview, Adobe Acrobat, and Inkdeck, and learn how to highlight text, keep notes, and export them as Markdown.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://inkdeck.space/en/guides/pdf-reader-for-mac.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Inkdeck">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PDF reader for Mac with highlights and notes">
+  <meta property="og:description" content="Preview, Adobe Acrobat, or a note-first reader? A practical guide to annotating PDFs on macOS without losing your notes.">
+  <meta property="og:url" content="https://inkdeck.space/en/guides/pdf-reader-for-mac.html">
+  <meta property="og:image" content="https://inkdeck.space/assets/screenshot-reader-en.png">
+  <meta property="og:image:alt" content="A PDF open in Inkdeck on a Mac with a highlighted passage and notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF reader for Mac with highlights and notes">
+  <meta name="twitter:description" content="How to highlight text and keep notes in PDFs on macOS, and which app fits which job.">
+  <meta name="twitter:image" content="https://inkdeck.space/assets/screenshot-reader-en.png">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "PDF reader for Mac with highlights and notes",
+    "description": "How to read and annotate PDFs on a Mac. Compare Preview, Adobe Acrobat, and Inkdeck, and learn how to highlight text, keep notes, and export them as Markdown.",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "inLanguage": "en",
+    "author": { "@type": "Person", "name": "kwinkich", "url": "https://github.com/kwinkich" },
+    "publisher": { "@type": "Organization", "name": "Inkdeck", "url": "https://inkdeck.space/" },
+    "mainEntityOfPage": "https://inkdeck.space/en/guides/pdf-reader-for-mac.html",
+    "image": "https://inkdeck.space/assets/screenshot-reader-en.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inkdeck", "item": "https://inkdeck.space/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://inkdeck.space/en/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "PDF reader for Mac", "item": "https://inkdeck.space/en/guides/pdf-reader-for-mac.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page guide">
+    <header class="top">
+      <div class="mark">INKDECK</div>
+      <nav class="nav">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../install.html">Install</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <p class="breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / PDF reader for Mac</p>
+
+    <h1>PDF reader for Mac: highlight, annotate, and keep notes</h1>
+    <p class="lede">Every Mac can open a PDF. The harder part is keeping the highlights and notes you add to it. This guide compares the built-in option, the professional tool, and a note-first reader.</p>
+    <p class="guide-meta"><span>Updated 2 December 2026</span><span>7 min read</span></p>
+
+    <div class="guide-body">
+      <div class="answer">
+        <p><strong>SHORT ANSWER</strong><br>Use <strong>Preview</strong> for quick markup and signatures. Use <strong>Adobe Acrobat</strong> if you need forms, redaction, or freehand drawing. Use <strong>Inkdeck</strong> if you read long PDFs and want highlights and notes collected in one place and exported as Markdown.</p>
+      </div>
+
+      <div class="toc">
+        <p>ON THIS PAGE</p>
+        <ol>
+          <li><a href="#annotate">What annotating a PDF means on a Mac</a></li>
+          <li><a href="#options">Preview, Acrobat, or Inkdeck</a></li>
+          <li><a href="#workflow">How to highlight and take notes in Inkdeck</a></li>
+          <li><a href="#export">Getting notes out of the app</a></li>
+          <li><a href="#limits">Limits and honest trade-offs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <h2 id="annotate">What annotating a PDF means on a Mac</h2>
+      <p>A PDF can store annotations as separate objects: a highlight over a range of text, a sticky note, a drawn line, a signature. The original page content does not change. Most Mac apps can read these objects, but they present them very differently.</p>
+      <p>There are two common jobs that get mixed together:</p>
+      <ul>
+        <li><strong>Marking up a document</strong> — signing a contract, drawing on a diagram, filling a form.</li>
+        <li><strong>Reading with notes</strong> — highlighting an argument, writing a reaction, and finding that thought again months later.</li>
+      </ul>
+      <p>Preview and Acrobat are strong at the first job. Inkdeck is built for the second.</p>
+
+      <div class="callout">
+        <p><strong>Text layer required.</strong> Highlights made by selecting text only work when the PDF contains real text. A scanned page is an image; without OCR there is nothing to select. Inkdeck does not run OCR.</p>
+      </div>
+
+      <h2 id="options">Preview, Acrobat, or Inkdeck</h2>
+
+      <h3>Preview — free and already there</h3>
+      <p>Preview opens PDFs instantly. The markup toolbar adds highlights, underlines, text boxes, shapes, signatures, and freehand drawing. For a form or a quick signature, it is the fastest route.</p>
+      <p>The weakness is retrieval. Highlights live inside each PDF, and the app has no library-wide view of your notes. If you read twenty papers, your thinking is spread across twenty files.</p>
+
+      <h3>Adobe Acrobat — the professional toolbox</h3>
+      <p>Acrobat is the reference tool for forms, redaction, accessibility checks, and precise page editing. It handles complex documents and industry workflows that a small reader does not try to replace.</p>
+      <p>It is also a subscription product with a large surface area. For reading a book chapter and writing three notes, most of that power stays unused.</p>
+
+      <h3>Inkdeck — a reader that treats notes as part of the book</h3>
+      <p>Inkdeck uses macOS PDFKit to render pages. You select text, pick one of five highlight colors, and write a note. The note is attached to the passage, appears in the side panel, and can be found with <code>⌘K</code> across the whole shelf. A notes map along the page edge shows where your marks are in the document.</p>
+      <p>PDFs sit next to EPUB, FB2, and DOCX books in one shelf. The app is local-first: files and notes stay on the Mac, with no account and no telemetry.</p>
+
+      <figure>
+        <img src="../../assets/screenshot-shelf-en.png" alt="Inkdeck shelf on macOS with book covers, reading progress, and a notes count" width="1680" height="1020" loading="lazy" decoding="async">
+        <figcaption>A PDF is just another item on the shelf. Reading progress and the number of notes stay visible on the card.</figcaption>
+      </figure>
+
+      <h2 id="workflow">How to highlight and take notes in Inkdeck</h2>
+      <ol>
+        <li><strong>Add the PDF.</strong> Drag it onto the shelf, press <code>⌘O</code>, or choose a folder under <em>Source → Choose Folder</em>. Subfolders are scanned too.</li>
+        <li><strong>Select text and highlight.</strong> Pick a phrase, then press <code>⇧⌘H</code> or click <em>Highlight</em>. Five colors are available.</li>
+        <li><strong>Write the note.</strong> Press <code>⌘N</code>; the selected text is inserted as a quote. Save with <code>⌘↩</code>.</li>
+        <li><strong>Navigate by thought.</strong> Use <code>⌥⌘↑</code> and <code>⌥⌘↓</code> to move between notes in reading order. <code>⌘⇧D</code> opens the Reader’s Desk with every quote and note from the book.</li>
+        <li><strong>Search across the library.</strong> <code>⌘K</code> searches titles, authors, notes, and quotes. It is the fastest way back to an idea when you no longer remember the file name.</li>
+      </ol>
+      <p>For a clean page, press <code>F</code>. Panels and the notes map disappear; <code>Esc</code> brings them back. The <code>◐</code> button switches to Night Paper, which dims the entire page, including images.</p>
+
+      <h2 id="export">Getting notes out of the app</h2>
+      <p>Notes are only useful if they can leave. Inkdeck exports:</p>
+      <ul>
+        <li><strong>Markdown</strong> — quotes and notes as text, ready for Obsidian, Bear, or a plain file.</li>
+        <li><strong>TXT</strong> — the simplest portable form.</li>
+        <li><strong>Inkdeck JSON archive</strong> — a backup that preserves the link between a note and its passage, plus highlight colors. Importing it back into the same book version does not duplicate entries.</li>
+      </ul>
+      <p>This makes the app a reading tool, not a lock-in. The book stays a PDF; the notes stay readable text.</p>
+
+      <h2 id="limits">Limits and honest trade-offs</h2>
+      <ul>
+        <li><strong>No OCR.</strong> Scanned PDFs need a text layer before highlights and in-book search can work.</li>
+        <li><strong>No freehand ink.</strong> Inkdeck is for text highlights and written notes. If you need to draw on a page, annotate a photo, or sign with a stylus, use Preview or Acrobat.</li>
+        <li><strong>No forms or redaction.</strong> Those are Acrobat’s territory.</li>
+        <li><strong>No cloud sync.</strong> The library lives in <code>~/Library/Application Support/Inkdeck/</code>. Move it with the JSON archive or your own backup.</li>
+      </ul>
+
+      <h2 id="compare">Quick comparison</h2>
+      <table>
+        <thead>
+          <tr><th>App</th><th>Best for</th><th>Highlights and notes</th><th>Export</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Preview</td><td>Signing, quick markup</td><td>Per file; no library view</td><td>Annotations stay in the PDF</td></tr>
+          <tr><td>Acrobat</td><td>Forms, redaction, pro workflows</td><td>Extensive</td><td>Various, subscription</td></tr>
+          <tr><td>Inkdeck</td><td>Long reading with notes</td><td>Five colors, notes, search, notes map</td><td>Markdown, TXT, JSON</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="faq">FAQ</h2>
+      <h3>Can I highlight a scanned PDF on a Mac?</h3>
+      <p>Only after OCR adds a text layer. Preview, Acrobat, and Inkdeck all need selectable text for a text highlight. Acrobat can run OCR; Preview and Inkdeck cannot.</p>
+
+      <h3>Does Inkdeck edit the PDF file?</h3>
+      <p>Highlights and notes are stored in Inkdeck’s library, not written into the original PDF. The source file stays untouched. Export to Markdown or JSON when you need the notes elsewhere.</p>
+
+      <h3>Can I search inside a PDF?</h3>
+      <p>Yes, with <code>⌘F</code>, if the PDF has a text layer. Results show a text fragment and jump to the matching page.</p>
+
+      <h3>Is there a free PDF reader for Mac with notes?</h3>
+      <p>Yes. Preview is free and built in. Inkdeck is also free and open source under MIT; it focuses on collecting notes across a reading library.</p>
+
+      <div class="guide-cta">
+        <p><strong>Read the next PDF in one place.</strong> Shelf, highlights, notes, and Markdown export. Free, MIT-licensed, macOS 14+.</p>
+        <a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/latest">Download Inkdeck</a>
+      </div>
+
+      <section class="guide-related">
+        <h2>KEEP READING</h2>
+        <div class="guide-cards">
+          <a class="guide-card" href="epub-reader-for-mac.html">
+            <span>GUIDE</span>
+            <strong>EPUB reader for Mac</strong>
+            <p>Open EPUB books and keep highlights local.</p>
+          </a>
+          <a class="guide-card" href="fb2-reader-for-mac.html">
+            <span>GUIDE</span>
+            <strong>How to open FB2 files on a Mac</strong>
+            <p>Read FB2 directly or convert it to EPUB.</p>
+          </a>
+          <a class="guide-card" href="../">
+            <span>OVERVIEW</span>
+            <strong>What Inkdeck does</strong>
+            <p>The shelf, the reader, and the notes panel.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <a href="../">Inkdeck</a>
+      <a href="./">Guides</a>
+      <a href="https://github.com/kwinkich/inkdeck">GitHub</a>
+      <a href="../privacy.html">Privacy</a>
+    </footer>
+  </div>
+  <script src="../../analytics.js" defer></script>
+  <script src="../../snow.js"></script>
+</body>
+</html>
