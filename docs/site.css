@@ -194,6 +194,8 @@ h1 {
   font-weight: 600;
 }
 .note h2 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.08em; }
+.note h3 { margin: 18px 0 4px; font-size: 14px; font-weight: 600; }
+.note h3:first-of-type { margin-top: 10px; }
 .note p { margin: 0; color: var(--muted); }
 .note a { color: var(--type); }
 

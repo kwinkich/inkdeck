@@ -3,10 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Установка Inkdeck</title>
+  <title>Установка Inkdeck — как открыть pkg без подписи Apple</title>
+  <meta name="description" content="Как открыть Inkdeck, если macOS пишет «разработчик неизвестен»: правый клик по pkg → «Открыть», настройки безопасности и проверка SHA-256.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://inkdeck.space/install.html">
+  <link rel="alternate" hreflang="ru" href="https://inkdeck.space/install.html">
+  <link rel="alternate" hreflang="en" href="https://inkdeck.space/en/install.html">
+  <link rel="alternate" hreflang="x-default" href="https://inkdeck.space/install.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inkdeck">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Установка Inkdeck">
+  <meta property="og:description" content="Как открыть Inkdeck, если macOS пишет «разработчик неизвестен». Пошаговая инструкция и проверка SHA-256.">
+  <meta property="og:url" content="https://inkdeck.space/install.html">
+  <meta property="og:image" content="https://inkdeck.space/assets/og-ru.png">
+  <meta property="og:image:alt" content="Установка Inkdeck на macOS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Установка Inkdeck">
+  <meta name="twitter:description" content="Как открыть Inkdeck, если macOS пишет «разработчик неизвестен».">
+  <meta name="twitter:image" content="https://inkdeck.space/assets/og-ru.png">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="site.css">
   <script src="language.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Почему macOS пишет, что разработчик неизвестен?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Пакет Inkdeck собран без подписи Apple Developer ID и без нотаризации. macOS предупреждает о неизвестном разработчике. Это ожидаемое поведение, а не признак вируса. Открой пакет через правый клик → «Открыть»."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Безопасно ли устанавливать Inkdeck?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Исходный код открыт на GitHub под лицензией MIT. Пакет можно собрать самостоятельно по инструкции из репозитория. На странице установки указан SHA-256 сборки 19. Приложение не собирает телеметрию."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Нужен ли аккаунт или подписка?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. Inkdeck бесплатный, работает без регистрации и не требует подписки. Книги и заметки хранятся локально в ~/Library/Application Support/Inkdeck/."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Сохранятся ли книги и заметки при обновлении?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да. Закрой Inkdeck, запусти новый .pkg поверх старой сборки и открой приложение снова. Книги, заметки, позиции чтения, коллекции и закладки сохраняются."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="page">
@@ -48,6 +106,17 @@
     <h2>Обновление</h2>
     <p>Закрой Inkdeck, запусти новый .pkg поверх старой сборки и снова открой приложение из «Программ». Книги, заметки, позиции чтения, коллекции и закладки сохранятся.</p>
     <p class="meta"><a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/download/v1.0.0-build.19/Inkdeck-1.0.0-universal.pkg">Скачать 1.0.0</a></p>
+    <section class="note">
+      <h2>Вопросы</h2>
+      <h3>Почему macOS пишет, что разработчик неизвестен?</h3>
+      <p>Пакет собран без подписи Apple Developer ID и без нотаризации. macOS предупреждает о неизвестном разработчике. Это ожидаемое поведение, а не вирус. Открой пакет через правый клик → «Открыть».</p>
+      <h3>Безопасно ли устанавливать Inkdeck?</h3>
+      <p>Исходный код открыт на GitHub под MIT. Пакет можно собрать самостоятельно. SHA-256 сборки 19 указан выше. Приложение не собирает телеметрию.</p>
+      <h3>Нужен ли аккаунт или подписка?</h3>
+      <p>Нет. Inkdeck бесплатный, работает без регистрации и не требует подписки. Книги и заметки хранятся локально.</p>
+      <h3>Сохранятся ли книги и заметки при обновлении?</h3>
+      <p>Да. Закрой Inkdeck, запусти новый .pkg поверх старой сборки и открой приложение снова. Книги, заметки, позиции чтения, коллекции и закладки сохраняются.</p>
+    </section>
     <footer class="foot"><a href="./?lang=ru">На главную</a></footer>
   </div>
   <script src="analytics.js" defer></script>

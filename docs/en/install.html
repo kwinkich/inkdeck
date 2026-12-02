@@ -3,10 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install Inkdeck</title>
+  <title>Install Inkdeck — how to open the unsigned pkg on macOS</title>
+  <meta name="description" content="How to open Inkdeck when macOS says the developer cannot be verified: right-click the pkg → Open, check Privacy &amp; Security settings, and verify SHA-256.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://inkdeck.space/en/install.html">
+  <link rel="alternate" hreflang="ru" href="https://inkdeck.space/install.html">
+  <link rel="alternate" hreflang="en" href="https://inkdeck.space/en/install.html">
+  <link rel="alternate" hreflang="x-default" href="https://inkdeck.space/install.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inkdeck">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Install Inkdeck">
+  <meta property="og:description" content="How to open Inkdeck when macOS says the developer cannot be verified. Step-by-step guide and SHA-256 check.">
+  <meta property="og:url" content="https://inkdeck.space/en/install.html">
+  <meta property="og:image" content="https://inkdeck.space/assets/og-en.png">
+  <meta property="og:image:alt" content="Installing Inkdeck on macOS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Inkdeck">
+  <meta name="twitter:description" content="How to open Inkdeck when macOS says the developer cannot be verified.">
+  <meta name="twitter:image" content="https://inkdeck.space/assets/og-en.png">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../site.css">
   <script src="../language.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does macOS say the developer cannot be verified?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Inkdeck pkg is built without an Apple Developer ID signature and without notarization, so macOS warns about an unidentified developer. This is expected, not a sign of malware. Open the pkg with right-click → Open."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to install Inkdeck?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The source code is open on GitHub under the MIT licence, and you can build the app yourself. The install page lists the SHA-256 for build 19. The app collects no telemetry."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an account or a subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Inkdeck is free, needs no sign-up, and has no subscription. Books and notes stay locally in ~/Library/Application Support/Inkdeck/."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my books and notes survive an update?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Quit Inkdeck, run the new .pkg over the previous build, and reopen the app. Books, notes, reading positions, collections, and bookmarks are kept."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="page">
@@ -48,6 +106,17 @@
     <h2>Updating Inkdeck</h2>
     <p>Quit Inkdeck, run the new .pkg over the previous build, and reopen Inkdeck from Applications. Your books, notes, reading positions, collections, and bookmarks are kept.</p>
     <p class="meta"><a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/download/v1.0.0-build.19/Inkdeck-1.0.0-universal.pkg">Download 1.0.0</a></p>
+    <section class="note">
+      <h2>Questions</h2>
+      <h3>Why does macOS say the developer cannot be verified?</h3>
+      <p>The pkg is built without an Apple Developer ID signature and without notarization, so macOS warns about an unidentified developer. This is expected, not malware. Open the pkg with right-click → Open.</p>
+      <h3>Is it safe to install Inkdeck?</h3>
+      <p>The source is open on GitHub under MIT, and you can build it yourself. The SHA-256 for build 19 is listed above. The app collects no telemetry.</p>
+      <h3>Do I need an account or a subscription?</h3>
+      <p>No. Inkdeck is free, needs no sign-up, and has no subscription. Books and notes stay local.</p>
+      <h3>Will my books and notes survive an update?</h3>
+      <p>Yes. Quit Inkdeck, run the new .pkg over the previous build, and reopen the app. Books, notes, reading positions, collections, and bookmarks are kept.</p>
+    </section>
     <footer class="foot"><a href="./">Home</a></footer>
   </div>
   <script src="../analytics.js" defer></script>
