@@ -121,20 +121,27 @@ h1 {
   margin-bottom: 48px;
   max-width: 72ch;
 }
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 48px;
+}
 .cols .note {
   max-width: none;
   margin-bottom: 0;
+}
+.cols .note h2 {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-weight: 600;
 }
 .note h2 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.08em; }
 .note p { margin: 0; color: var(--muted); }
 .note a { color: var(--type); }
 
-.cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin-bottom: 48px;
-}
 .cols h2 { font-size: 13px; letter-spacing: 0.14em; margin: 0 0 12px; color: var(--muted); font-weight: 600; }
 .cols ul { margin: 0; padding: 0; list-style: none; }
 .cols li { border-top: 1px solid var(--rule); padding: 8px 0; }
