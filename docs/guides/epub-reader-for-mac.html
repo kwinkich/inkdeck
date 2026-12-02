@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EPUB Reader for Mac: How to Open and Read EPUB Books</title>
+  <meta name="description" content="A practical guide to reading EPUB on a Mac. Compare Apple Books, Calibre, and Inkdeck, and learn how to open EPUB files, highlight passages, and keep notes locally.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://inkdeck.space/guides/epub-reader-for-mac.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Inkdeck">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="EPUB reader for Mac: how to open, read, and annotate EPUB books">
+  <meta property="og:description" content="Apple Books, Calibre, or Inkdeck? A clear guide to reading EPUB on macOS, with highlights and notes that stay on your Mac.">
+  <meta property="og:url" content="https://inkdeck.space/guides/epub-reader-for-mac.html">
+  <meta property="og:image" content="https://inkdeck.space/assets/screenshot-reader-en.png">
+  <meta property="og:image:alt" content="An EPUB book open in Inkdeck on a Mac with highlights and notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EPUB reader for Mac: how to open and read EPUB books">
+  <meta name="twitter:description" content="Compare Apple Books, Calibre, and Inkdeck, and learn how to read EPUB on a Mac with local highlights and notes.">
+  <meta name="twitter:image" content="https://inkdeck.space/assets/screenshot-reader-en.png">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "EPUB reader for Mac: how to open, read, and annotate EPUB books",
+    "description": "A practical guide to reading EPUB on a Mac. Compare Apple Books, Calibre, and Inkdeck, and learn how to open EPUB files, highlight passages, and keep notes locally.",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "inLanguage": "en",
+    "author": { "@type": "Person", "name": "kwinkich", "url": "https://github.com/kwinkich" },
+    "publisher": { "@type": "Organization", "name": "Inkdeck", "url": "https://inkdeck.space/" },
+    "mainEntityOfPage": "https://inkdeck.space/guides/epub-reader-for-mac.html",
+    "image": "https://inkdeck.space/assets/screenshot-reader-en.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inkdeck", "item": "https://inkdeck.space/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://inkdeck.space/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "EPUB reader for Mac", "item": "https://inkdeck.space/guides/epub-reader-for-mac.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page guide">
+    <header class="top">
+      <div class="mark">INKDECK</div>
+      <nav class="nav">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../install.html">Install</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <p class="breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / EPUB reader for Mac</p>
+
+    <h1>EPUB reader for Mac: open, read, and annotate EPUB books</h1>
+    <p class="lede">macOS can open an EPUB file, but the default experience is built around Apple’s bookstore. This guide explains your options and shows a local-first workflow for reading with highlights and notes.</p>
+    <p class="guide-meta"><span>Updated 2 December 2026</span><span>7 min read</span></p>
+
+    <div class="guide-body">
+      <div class="answer">
+        <p><strong>SHORT ANSWER</strong><br>Use <strong>Apple Books</strong> for DRM-protected purchases and library sync. Use <strong>Inkdeck</strong> if you want a quiet Mac reader that keeps EPUB files, highlights, and notes local, with export to Markdown. Use <strong>Calibre</strong> if you need a converter and library manager first.</p>
+      </div>
+
+      <div class="toc">
+        <p>ON THIS PAGE</p>
+        <ol>
+          <li><a href="#what-is-epub">What an EPUB file is</a></li>
+          <li><a href="#options">Three ways to read EPUB on a Mac</a></li>
+          <li><a href="#inkdeck">How to open EPUB in Inkdeck</a></li>
+          <li><a href="#notes">Highlights, notes, and export</a></li>
+          <li><a href="#limits">What does not work</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <h2 id="what-is-epub">What an EPUB file is</h2>
+      <p>EPUB is an open ebook format. An <code>.epub</code> file is a ZIP archive containing XHTML text, CSS, images, fonts, and metadata such as the title, author, and cover. Because the text reflows, one file can look right on a phone, a tablet, and a Mac.</p>
+      <p>Most EPUB books are in EPUB 2 or EPUB 3. Inkdeck supports EPUB 2, including the NCX table of contents and the cover stored in metadata. Fixed-layout books, comics, and files wrapped in DRM are outside that scope.</p>
+
+      <h2 id="options">Three ways to read EPUB on a Mac</h2>
+
+      <h3>1. Apple Books — the built-in option</h3>
+      <p>Apple Books is already on every Mac. Double-click an EPUB and it usually opens there. It syncs purchases and reading positions through iCloud, which is convenient if you also read on an iPhone or iPad.</p>
+      <p>The trade-off: Books is tied to Apple’s ecosystem, its library is not a plain folder, and notes are awkward to move into another tool. DRM-protected books bought from Apple or another store only open in an app that has the matching DRM support.</p>
+
+      <h3>2. Calibre — the library manager</h3>
+      <p>Calibre is a free, open-source ebook manager. It converts between formats, edits metadata, and manages a large library. Its built-in viewer can read EPUB, and it is the right tool if your main problem is conversion or cataloguing.</p>
+      <p>Calibre is powerful, but it is a library manager first. If you want to open a book, highlight a line, and write a note without managing a database, it can feel heavy.</p>
+
+      <h3>3. Inkdeck — a local reader for reading and notes</h3>
+      <p>Inkdeck is a small Mac app built around one path: open a book from a shelf, highlight a passage, write a note, and return to that exact place later. EPUB, FB2, PDF, and DOCX live in the same library. Books and notes stay on the Mac; there is no account, subscription, or telemetry.</p>
+
+      <figure>
+        <img src="../assets/screenshot-reader-en.png" alt="Inkdeck reader on macOS showing an EPUB page, a highlighted passage, and the notes panel" width="1680" height="1020" loading="lazy" decoding="async">
+        <figcaption>Inkdeck keeps the page, the highlight, and the note in one window. The notes panel can be hidden for a clean reading view.</figcaption>
+      </figure>
+
+      <h2 id="inkdeck">How to open EPUB in Inkdeck</h2>
+      <ol>
+        <li><strong>Download and install Inkdeck.</strong> The universal build runs on macOS 14 or later, on Apple Silicon and Intel. It is unsigned, so the first launch needs right-click → Open. The <a href="../install.html">install guide</a> explains the Gatekeeper dialog.</li>
+        <li><strong>Add a book.</strong> Drag an <code>.epub</code> file onto the shelf, or press <code>⌘O</code>. You can also point Inkdeck at a folder and it will find EPUB, FB2, PDF, and DOCX files in its subfolders.</li>
+        <li><strong>Open the book and read.</strong> The last reading position is saved automatically. Use the arrow keys for pages or sections, <code>⌘F</code> to search inside the book, and <code>F</code> for a text-only view.</li>
+        <li><strong>Adjust the page.</strong> In EPUB, open <code>Aa</code> to change text size, column width, and line spacing. The <code>◐</code> button switches to Night Paper, a dark page for long sessions.</li>
+      </ol>
+
+      <div class="callout">
+        <p><strong>No conversion step.</strong> Inkdeck opens EPUB directly. If a book is in another format, Calibre is still the better converter; use it to produce an EPUB, then add that file to Inkdeck.</p>
+      </div>
+
+      <h2 id="notes">Highlights, notes, and export</h2>
+      <p>Select a phrase and press <code>⇧⌘H</code> to highlight it in one of five colors. Press <code>⌘N</code> to attach a note; the selected text becomes the quote. Every highlight and note appears in the side panel and on the notes map along the edge of the page, so you can see where the marks are in the book.</p>
+      <p>The Reader’s Desk (<code>⌘⇧D</code>) collects the quotes and notes from the current book in one place. Click an entry to jump back to the passage. When you are done, export the notes as Markdown or TXT, or save an Inkdeck <code>.json</code> archive that preserves links and colors.</p>
+      <p>This is the part Apple Books and a generic viewer do not optimize for: the note is attached to a passage, not to a page number. It survives changes to text size and window width, and it can leave the app as plain text.</p>
+
+      <h2 id="limits">What does not work</h2>
+      <ul>
+        <li><strong>DRM.</strong> Inkdeck does not remove or bypass DRM. Books locked to Apple, Kindle, or another store need that store’s app.</li>
+        <li><strong>Fixed layout.</strong> Comics, illustrated children’s books, and other fixed-layout EPUBs may not render as intended. Reflowable text is the target.</li>
+        <li><strong>OCR.</strong> Scanned PDFs without a text layer cannot be highlighted. Inkdeck does not run OCR.</li>
+        <li><strong>Sync.</strong> There is no cloud account. Notes stay in <code>~/Library/Application Support/Inkdeck/</code>; use the JSON archive to move them between Macs.</li>
+      </ul>
+
+      <h2 id="compare">Quick comparison</h2>
+      <table>
+        <thead>
+          <tr><th>App</th><th>Best for</th><th>Notes and highlights</th><th>Local files</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Apple Books</td><td>Apple purchases, iCloud sync</td><td>Basic; tied to Apple’s library</td><td>Imports, but library is managed by Books</td></tr>
+          <tr><td>Calibre</td><td>Conversion and large libraries</td><td>Viewer annotations; manager-first</td><td>Yes, with its own library folder</td></tr>
+          <tr><td>Inkdeck</td><td>Reading with notes on a Mac</td><td>Five colors, notes, export to Markdown</td><td>Yes, plus a plain folder source</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="faq">FAQ</h2>
+      <h3>Can I open an EPUB in Preview?</h3>
+      <p>No. Preview handles PDF and images, not EPUB. Double-clicking an EPUB normally opens Apple Books, or whichever reader you have set as the default.</p>
+
+      <h3>Does Inkdeck support DRM-protected EPUB?</h3>
+      <p>No. It opens DRM-free EPUB files. Purchases locked to Apple Books or Kindle need the app that sold them.</p>
+
+      <h3>Can I read EPUB and PDF in the same app?</h3>
+      <p>Yes. Inkdeck opens EPUB, PDF, FB2, and DOCX in one library. PDF pages use PDFKit; EPUB, FB2, and DOCX render in a separate reading area.</p>
+
+      <h3>Where are my notes stored?</h3>
+      <p>In <code>~/Library/Application Support/Inkdeck/</code>. Nothing is uploaded. You can export Markdown or TXT for Obsidian and other editors, or a JSON archive for backup and transfer.</p>
+
+      <h3>Does it work on an Intel Mac?</h3>
+      <p>Yes. The build is Universal 2 and requires macOS 14 or later on Apple Silicon or Intel.</p>
+
+      <div class="guide-cta">
+        <p><strong>Try it with one book.</strong> Inkdeck is free and open source under MIT. The 30-second demo shows the shelf, a highlight, and a note.</p>
+        <a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/latest">Download Inkdeck</a>
+      </div>
+
+      <section class="guide-related">
+        <h2>KEEP READING</h2>
+        <div class="guide-cards">
+          <a class="guide-card" href="pdf-reader-for-mac.html">
+            <span>GUIDE</span>
+            <strong>PDF reader for Mac with highlights and notes</strong>
+            <p>Preview, Acrobat, or a note-first reader.</p>
+          </a>
+          <a class="guide-card" href="fb2-reader-for-mac.html">
+            <span>GUIDE</span>
+            <strong>How to open FB2 files on a Mac</strong>
+            <p>Read FB2 directly or convert it to EPUB.</p>
+          </a>
+          <a class="guide-card" href="../">
+            <span>OVERVIEW</span>
+            <strong>What Inkdeck does</strong>
+            <p>The shelf, the reader, and the notes panel.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <a href="../">Inkdeck</a>
+      <a href="./">Guides</a>
+      <a href="https://github.com/kwinkich/inkdeck">GitHub</a>
+      <a href="../privacy.html">Privacy</a>
+    </footer>
+  </div>
+  <script src="../analytics.js" defer></script>
+  <script src="../snow.js"></script>
+</body>
+</html>

@@ -14,14 +14,15 @@
 
 ## Pages
 
-- Home: https://inkdeck.space/en/
-- Install: https://inkdeck.space/en/install.html
-- Guides: https://inkdeck.space/en/guides/
-- EPUB reader for Mac: https://inkdeck.space/en/guides/epub-reader-for-mac.html
-- PDF reader for Mac: https://inkdeck.space/en/guides/pdf-reader-for-mac.html
-- FB2 reader for Mac: https://inkdeck.space/en/guides/fb2-reader-for-mac.html
-- Press kit: https://inkdeck.space/en/press/
-- Privacy: https://inkdeck.space/en/privacy.html
+- Home: https://inkdeck.space/
+- Russian home: https://inkdeck.space/ru/
+- Install: https://inkdeck.space/install.html
+- Guides: https://inkdeck.space/guides/
+- EPUB reader for Mac: https://inkdeck.space/guides/epub-reader-for-mac.html
+- PDF reader for Mac: https://inkdeck.space/guides/pdf-reader-for-mac.html
+- FB2 reader for Mac: https://inkdeck.space/guides/fb2-reader-for-mac.html
+- Press kit: https://inkdeck.space/press/
+- Privacy: https://inkdeck.space/privacy.html
 - Download: https://github.com/kwinkich/inkdeck/releases/latest
 
 ## What Inkdeck is not

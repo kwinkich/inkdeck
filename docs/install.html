@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Установка Inkdeck — как открыть pkg без подписи Apple</title>
-  <meta name="description" content="Как открыть Inkdeck, если macOS пишет «разработчик неизвестен»: правый клик по pkg → «Открыть», настройки безопасности и проверка SHA-256.">
+  <title>Install Inkdeck — how to open the unsigned pkg on macOS</title>
+  <meta name="description" content="How to open Inkdeck when macOS says the developer cannot be verified: right-click the pkg → Open, check Privacy &amp; Security settings, and verify SHA-256.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://inkdeck.space/install.html">
-  <link rel="alternate" hreflang="ru" href="https://inkdeck.space/install.html">
-  <link rel="alternate" hreflang="en" href="https://inkdeck.space/en/install.html">
+  <link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/install.html">
+  <link rel="alternate" hreflang="en" href="https://inkdeck.space/install.html">
   <link rel="alternate" hreflang="x-default" href="https://inkdeck.space/install.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inkdeck">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Установка Inkdeck">
-  <meta property="og:description" content="Как открыть Inkdeck, если macOS пишет «разработчик неизвестен». Пошаговая инструкция и проверка SHA-256.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:title" content="Install Inkdeck">
+  <meta property="og:description" content="How to open Inkdeck when macOS says the developer cannot be verified. Step-by-step guide and SHA-256 check.">
   <meta property="og:url" content="https://inkdeck.space/install.html">
-  <meta property="og:image" content="https://inkdeck.space/assets/og-ru.png">
-  <meta property="og:image:alt" content="Установка Inkdeck на macOS">
+  <meta property="og:image" content="https://inkdeck.space/assets/og-en.png">
+  <meta property="og:image:alt" content="Installing Inkdeck on macOS">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Установка Inkdeck">
-  <meta name="twitter:description" content="Как открыть Inkdeck, если macOS пишет «разработчик неизвестен».">
-  <meta name="twitter:image" content="https://inkdeck.space/assets/og-ru.png">
+  <meta name="twitter:title" content="Install Inkdeck">
+  <meta name="twitter:description" content="How to open Inkdeck when macOS says the developer cannot be verified.">
+  <meta name="twitter:image" content="https://inkdeck.space/assets/og-en.png">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="site.css">
   <script src="language.js" defer></script>
@@ -32,34 +33,34 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Почему macOS пишет, что разработчик неизвестен?",
+        "name": "Why does macOS say the developer cannot be verified?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Пакет Inkdeck собран без подписи Apple Developer ID и без нотаризации. macOS предупреждает о неизвестном разработчике. Это ожидаемое поведение, а не признак вируса. Открой пакет через правый клик → «Открыть»."
+          "text": "The Inkdeck pkg is built without an Apple Developer ID signature and without notarization, so macOS warns about an unidentified developer. This is expected, not a sign of malware. Open the pkg with right-click → Open."
         }
       },
       {
         "@type": "Question",
-        "name": "Безопасно ли устанавливать Inkdeck?",
+        "name": "Is it safe to install Inkdeck?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Исходный код открыт на GitHub под лицензией MIT. Пакет можно собрать самостоятельно по инструкции из репозитория. На странице установки указан SHA-256 сборки 19. Приложение не собирает телеметрию."
+          "text": "The source code is open on GitHub under the MIT licence, and you can build the app yourself. The install page lists the SHA-256 for build 19. The app collects no telemetry."
         }
       },
       {
         "@type": "Question",
-        "name": "Нужен ли аккаунт или подписка?",
+        "name": "Do I need an account or a subscription?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Нет. Inkdeck бесплатный, работает без регистрации и не требует подписки. Книги и заметки хранятся локально в ~/Library/Application Support/Inkdeck/."
+          "text": "No. Inkdeck is free, needs no sign-up, and has no subscription. Books and notes stay locally in ~/Library/Application Support/Inkdeck/."
         }
       },
       {
         "@type": "Question",
-        "name": "Сохранятся ли книги и заметки при обновлении?",
+        "name": "Will my books and notes survive an update?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Да. Закрой Inkdeck, запусти новый .pkg поверх старой сборки и открой приложение снова. Книги, заметки, позиции чтения, коллекции и закладки сохраняются."
+          "text": "Yes. Quit Inkdeck, run the new .pkg over the previous build, and reopen the app. Books, notes, reading positions, collections, and bookmarks are kept."
         }
       }
     ]
@@ -71,53 +72,54 @@
     <header class="top">
       <div class="mark">INKDECK</div>
       <nav class="nav">
-        <a href="./?lang=ru">Главная</a>
-        <a href="install.html" aria-current="page">Установка</a>
-        <a href="privacy.html">Приватность</a>
+        <a href="./">Home</a>
+        <a href="guides/">Guides</a>
+        <a href="install.html" aria-current="page">Install</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
       <div class="lang">
-        <a href="install.html" lang="ru" aria-current="page">RU</a>
-        <a href="en/install.html" lang="en">EN</a>
+        <a href="ru/install.html" lang="ru">RU</a>
+        <a href="install.html" lang="en" aria-current="page">EN</a>
       </div>
     </header>
-    <h1>macOS не пускает установщик</h1>
-    <p class="lede">Я не покупал аккаунт разработчика за 99 долларов. Система пишет, что разработчик неизвестен. Это не вирус, просто нет печати Apple.</p>
+    <h1>If macOS won’t open the installer</h1>
+    <p class="lede">The package is not signed with an Apple developer account. macOS may say it doesn’t recognize the developer. That warning is expected.</p>
     <section class="cols">
       <div>
-        <h2>Как открыть</h2>
+        <h2>How to open it</h2>
         <ul>
-          <li>Скачай Inkdeck-1.0.0-universal.pkg</li>
-          <li>В Finder правый клик → «Открыть»</li>
-          <li>Подтверди в окне</li>
-          <li>Если опять стопит: Настройки → Конфиденциальность и безопасность → «Открыть в любом случае»</li>
+          <li>Download Inkdeck-1.0.0-universal.pkg</li>
+          <li>Finder: right-click → Open</li>
+          <li>Confirm the dialog</li>
+          <li>If it still blocks: Settings → Privacy &amp; Security → Open Anyway</li>
         </ul>
       </div>
       <div>
-        <h2>Проверка</h2>
+        <h2>Check</h2>
         <ul>
-          <li>Нужен macOS 14+, Silicon или Intel</li>
-          <li>SHA-256 (сборка 19):<br><code>ef4afffc1af656db8ac94a3b2cb4abf7522f46d17f18db48c5cadb02dcb99f4e</code></li>
-          <li>Код на GitHub. Собрать самому: <code>bash scripts/build-app.sh</code></li>
+          <li>macOS 14+, Apple Silicon or Intel</li>
+          <li>SHA-256 (build 19):<br><code>ef4afffc1af656db8ac94a3b2cb4abf7522f46d17f18db48c5cadb02dcb99f4e</code></li>
+          <li>Source is on GitHub. You can build it with <code>bash scripts/build-app.sh</code></li>
         </ul>
       </div>
     </section>
-    <p>При первом запуске сборки 18 и новее выбери «Русский» или «English». Inkdeck запомнит выбор.</p>
-    <p>Горячие клавиши работают в русской и английской раскладке. Полный список — <code>⇧⌘/</code>, «Справка → Горячие клавиши» или кнопка <code>⌨</code> на полке и в читалке.</p>
-    <h2>Обновление</h2>
-    <p>Закрой Inkdeck, запусти новый .pkg поверх старой сборки и снова открой приложение из «Программ». Книги, заметки, позиции чтения, коллекции и закладки сохранятся.</p>
-    <p class="meta"><a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/download/v1.0.0-build.19/Inkdeck-1.0.0-universal.pkg">Скачать 1.0.0</a></p>
+    <p>When you first open build 18 or later, choose English or Русский. Inkdeck remembers your choice.</p>
+    <p>Keyboard shortcuts work in both English and Russian layouts. See the full list with <code>⇧⌘/</code>, <strong>Help → Keyboard shortcuts</strong>, or the <code>⌨</code> button on the shelf and in the reader.</p>
+    <h2>Updating Inkdeck</h2>
+    <p>Quit Inkdeck, run the new .pkg over the previous build, and reopen Inkdeck from Applications. Your books, notes, reading positions, collections, and bookmarks are kept.</p>
+    <p class="meta"><a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/download/v1.0.0-build.19/Inkdeck-1.0.0-universal.pkg">Download 1.0.0</a></p>
     <section class="note">
-      <h2>Вопросы</h2>
-      <h3>Почему macOS пишет, что разработчик неизвестен?</h3>
-      <p>Пакет собран без подписи Apple Developer ID и без нотаризации. macOS предупреждает о неизвестном разработчике. Это ожидаемое поведение, а не вирус. Открой пакет через правый клик → «Открыть».</p>
-      <h3>Безопасно ли устанавливать Inkdeck?</h3>
-      <p>Исходный код открыт на GitHub под MIT. Пакет можно собрать самостоятельно. SHA-256 сборки 19 указан выше. Приложение не собирает телеметрию.</p>
-      <h3>Нужен ли аккаунт или подписка?</h3>
-      <p>Нет. Inkdeck бесплатный, работает без регистрации и не требует подписки. Книги и заметки хранятся локально.</p>
-      <h3>Сохранятся ли книги и заметки при обновлении?</h3>
-      <p>Да. Закрой Inkdeck, запусти новый .pkg поверх старой сборки и открой приложение снова. Книги, заметки, позиции чтения, коллекции и закладки сохраняются.</p>
+      <h2>Questions</h2>
+      <h3>Why does macOS say the developer cannot be verified?</h3>
+      <p>The pkg is built without an Apple Developer ID signature and without notarization, so macOS warns about an unidentified developer. This is expected, not malware. Open the pkg with right-click → Open.</p>
+      <h3>Is it safe to install Inkdeck?</h3>
+      <p>The source is open on GitHub under MIT, and you can build it yourself. The SHA-256 for build 19 is listed above. The app collects no telemetry.</p>
+      <h3>Do I need an account or a subscription?</h3>
+      <p>No. Inkdeck is free, needs no sign-up, and has no subscription. Books and notes stay local.</p>
+      <h3>Will my books and notes survive an update?</h3>
+      <p>Yes. Quit Inkdeck, run the new .pkg over the previous build, and reopen the app. Books, notes, reading positions, collections, and bookmarks are kept.</p>
     </section>
-    <footer class="foot"><a href="./?lang=ru">На главную</a></footer>
+    <footer class="foot"><a href="./">Home</a></footer>
   </div>
   <script src="analytics.js" defer></script>
   <script src="snow.js"></script>

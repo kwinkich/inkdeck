@@ -1,15 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://inkdeck.space/?lang=ru</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/en/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/install.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/en/install.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/en/guides/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/en/guides/epub-reader-for-mac.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/en/guides/pdf-reader-for-mac.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/en/guides/fb2-reader-for-mac.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/press/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/en/press/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/privacy.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://inkdeck.space/en/privacy.html</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://inkdeck.space/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkdeck.space/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inkdeck.space/"/>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/ru/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkdeck.space/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inkdeck.space/"/>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/install.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkdeck.space/install.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/install.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inkdeck.space/install.html"/>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/ru/install.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkdeck.space/install.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/install.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inkdeck.space/install.html"/>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/privacy.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkdeck.space/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inkdeck.space/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/ru/privacy.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkdeck.space/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inkdeck.space/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/press/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkdeck.space/press/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inkdeck.space/press/"/>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/ru/press/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkdeck.space/press/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inkdeck.space/press/"/>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/guides/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/guides/epub-reader-for-mac.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/guides/pdf-reader-for-mac.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://inkdeck.space/guides/fb2-reader-for-mac.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
 </urlset>
