@@ -39,7 +39,7 @@ private struct InkdeckCommands: Commands {
                 }
             }
             Button("Сайт и документация") {
-                if let url = URL(string: "https://kwinkich.github.io/inkdeck/") {
+                if let url = URL(string: "https://inkdeck.space/") {
                     NSWorkspace.shared.open(url)
                 }
             }
