@@ -1,5 +1,5 @@
 (() => {
-  const measurement = "G-4BS73KS8WB";
+  const measurement = "G-WLNG6KCY3L";
   const preference = "inkdeck-analytics";
   const disabled = `ga-disable-${measurement}`;
   const ru = document.documentElement.lang === "ru";
