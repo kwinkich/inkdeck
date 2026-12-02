@@ -59,7 +59,7 @@ struct NoteMap: View {
         .frame(width: 27)
         .background(DeckColor.panel)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Карта заметок")
+        .accessibilityLabel(L10n.text("Карта заметок"))
     }
 
     @ViewBuilder
@@ -80,8 +80,8 @@ struct NoteMap: View {
                 .menuStyle(.borderlessButton)
                 .menuIndicator(.hidden)
                 .frame(width: 20, height: 14)
-                .help("\(marker.notes.count) заметки рядом")
-                .accessibilityLabel("\(marker.notes.count) заметки рядом")
+                .help(L10n.text("%@ заметки рядом", String(describing: marker.notes.count)))
+                .accessibilityLabel(L10n.text("%@ заметки рядом", String(describing: marker.notes.count)))
             }
         }
     }

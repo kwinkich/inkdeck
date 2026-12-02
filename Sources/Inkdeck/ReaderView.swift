@@ -111,17 +111,17 @@ struct ReaderView: View {
                 open(note)
             }
         }
-        .confirmationDialog(toDelete?.isHighlightOnly == true ? "Удалить выделение?" : "Удалить заметку?", isPresented: Binding(
+        .confirmationDialog(toDelete?.isHighlightOnly == true ? L10n.text("Удалить выделение?") : L10n.text("Удалить заметку?"), isPresented: Binding(
             get: { toDelete != nil },
             set: { if !$0 { toDelete = nil } }
         ), titleVisibility: .visible) {
-            Button("Удалить", role: .destructive) {
+            Button(L10n.text("Удалить"), role: .destructive) {
                 if let toDelete {
                     library.deleteNote(toDelete, from: book.id)
                     if focusedNote == toDelete.id { focusedNote = nil }
                 }
             }
-            Button("Отмена", role: .cancel) {}
+            Button(L10n.text("Отмена"), role: .cancel) {}
         }
     }
 
@@ -149,12 +149,12 @@ struct ReaderView: View {
 
                 if chapterFailed {
                     VStack(spacing: 12) {
-                        Text("Не удалось открыть главу")
+                        Text(L10n.text("Не удалось открыть главу"))
                             .font(.headline)
                         HStack(spacing: 10) {
-                            Button("Открыть снова", action: retryChapter)
+                            Button(L10n.text("Открыть снова"), action: retryChapter)
                                 .buttonStyle(DeckButton(strong: true))
-                            Button("К полке", action: backToShelf)
+                            Button(L10n.text("К полке"), action: backToShelf)
                                 .buttonStyle(DeckButton())
                         }
                     }
@@ -178,10 +178,10 @@ struct ReaderView: View {
 
     private var toolbar: some View {
         HStack(spacing: 8) {
-            Button(action: backToShelf) { Text("< Полка") }
+            Button(action: backToShelf) { Text(L10n.text("< Полка")) }
                 .buttonStyle(DeckButton())
                 .keyboardShortcut("[", modifiers: .command)
-                .help("Назад к полке (⌘[)")
+                .help(L10n.text("Назад к полке (⌘[)"))
             VStack(alignment: .leading, spacing: 3) {
                 Text(book.title)
                     .font(.system(size: 15, weight: .semibold))
@@ -195,14 +195,14 @@ struct ReaderView: View {
             Spacer(minLength: 4)
             Button("◐") { paperTheme = paperTheme == .night ? .light : .night }
                 .buttonStyle(DeckButton(strong: paperTheme == .night))
-                .help(paperTheme == .night ? "Включить светлую бумагу" : "Включить ночную бумагу")
-                .accessibilityLabel("Ночная бумага")
+                .help(paperTheme == .night ? L10n.text("Включить светлую бумагу") : L10n.text("Включить ночную бумагу"))
+                .accessibilityLabel(L10n.text("Ночная бумага"))
                 .accessibilityAddTraits(paperTheme == .night ? .isSelected : [])
             if book.format != .pdf {
                 Button("Aa") { showingTextLayout = true }
                     .buttonStyle(DeckButton())
-                    .help("Настройки текста этой книги")
-                    .accessibilityLabel("Настройки текста")
+                    .help(L10n.text("Настройки текста этой книги"))
+                    .accessibilityLabel(L10n.text("Настройки текста"))
                     .popover(isPresented: $showingTextLayout) {
                         TextLayoutEditor(layout: book.textLayout ?? .standard) { layout in
                             library.saveTextLayout(layout, for: book)
@@ -210,26 +210,26 @@ struct ReaderView: View {
                         }
                     }
             }
-            Button("Фокус") { readingFocus.toggle() }
+            Button(L10n.text("Фокус")) { readingFocus.toggle() }
                 .buttonStyle(DeckButton())
-                .help("Только текст (F); выйти — Esc")
-            Button("Стол") { showingDesk = true }
+                .help(L10n.text("Только текст (F); выйти — Esc"))
+            Button(L10n.text("Стол")) { showingDesk = true }
                 .buttonStyle(DeckButton())
-                .help("Стол читателя (⌘⇧D)")
-                .accessibilityLabel("Стол читателя")
+                .help(L10n.text("Стол читателя (⌘⇧D)"))
+                .accessibilityLabel(L10n.text("Стол читателя"))
             Button { showingNotes.toggle() } label: {
-                Text("Поля: \(book.notes.count)")
+                Text(L10n.text("Поля: %@", String(describing: book.notes.count)))
             }
             .buttonStyle(DeckButton())
             .keyboardShortcut("n", modifiers: [.command, .shift])
-            .help("Показать / скрыть заметки (⌘⇧N)")
-            Button(action: pickHighlight) { Text("Выделить") }
+            .help(L10n.text("Показать / скрыть заметки (⌘⇧N)"))
+            Button(action: pickHighlight) { Text(L10n.text("Выделить")) }
                 .buttonStyle(DeckButton())
                 .keyboardShortcut("h", modifiers: [.command, .shift])
-                .help("Выделить выбранный текст цветом (⇧⌘H)")
+                .help(L10n.text("Выделить выбранный текст цветом (⇧⌘H)"))
                 .popover(item: $highlightDraft) { note in
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Цвет выделения")
+                        Text(L10n.text("Цвет выделения"))
                             .font(.system(size: 12, weight: .semibold, design: .monospaced))
                         HighlightPalette(selection: note.highlight, canClear: false) { color in
                             var updated = note
@@ -242,10 +242,10 @@ struct ReaderView: View {
                     }
                     .padding(12)
                 }
-            Button(action: addNote) { Text("+ Заметка") }
+            Button(action: addNote) { Text(L10n.text("+ Заметка")) }
                 .buttonStyle(DeckButton(strong: true))
                 .keyboardShortcut("n")
-                .help("Новая заметка или цитата из выделения (⌘N)")
+                .help(L10n.text("Новая заметка или цитата из выделения (⌘N)"))
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 11)
@@ -254,27 +254,27 @@ struct ReaderView: View {
     private var notes: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
-                Text("Поля книги")
+                Text(L10n.text("Поля книги"))
                     .font(.system(size: 16, weight: .bold, design: .monospaced))
                     .foregroundStyle(DeckColor.type)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Menu {
-                    Button("Импортировать заметки…") {
+                    Button(L10n.text("Импортировать заметки…")) {
                         captured { library.importNotes(into: book, at: $0.position) }
                     }
                     Divider()
-                    Button("Экспортировать Markdown…") { library.exportNotes(from: book, markdown: true) }
+                    Button(L10n.text("Экспортировать Markdown…")) { library.exportNotes(from: book, markdown: true) }
                         .disabled(book.notes.isEmpty)
-                    Button("Экспортировать архив Inkdeck…") { library.exportNotes(from: book, markdown: false) }
+                    Button(L10n.text("Экспортировать архив Inkdeck…")) { library.exportNotes(from: book, markdown: false) }
                         .disabled(book.notes.isEmpty)
                 } label: {
                     Text("...").font(.system(.body, design: .monospaced))
                 }
                 .menuStyle(.borderlessButton)
                 .frame(width: 30)
-                .help("Импорт и экспорт заметок")
-                .accessibilityLabel("Импорт и экспорт заметок")
+                .help(L10n.text("Импорт и экспорт заметок"))
+                .accessibilityLabel(L10n.text("Импорт и экспорт заметок"))
             }
             .padding(13)
             Rectangle().fill(DeckColor.rule).frame(height: 1)
@@ -284,11 +284,11 @@ struct ReaderView: View {
                         .foregroundStyle(DeckColor.muted)
                         .font(.system(size: 17, weight: .bold, design: .monospaced))
                         .accessibilityHidden(true)
-                    Text("⌘N — заметка. ⇧⌘H — цвет для выделенного текста.")
+                    Text(L10n.text("⌘N — заметка. ⇧⌘H — цвет для выделенного текста."))
                         .foregroundStyle(DeckColor.muted)
                         .font(.system(size: 13))
                         .lineSpacing(4)
-                    Button("Импортировать заметки…") {
+                    Button(L10n.text("Импортировать заметки…")) {
                         captured { library.importNotes(into: book, at: $0.position) }
                     }
                     .buttonStyle(DeckButton())
@@ -353,8 +353,8 @@ struct ReaderView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
-            Button(note.isHighlightOnly ? "Изменить выделение…" : "Изменить заметку…") { draft = note }
-            Button(note.isHighlightOnly ? "Удалить выделение…" : "Удалить заметку…", role: .destructive) { toDelete = note }
+            Button(note.isHighlightOnly ? L10n.text("Изменить выделение…") : L10n.text("Изменить заметку…")) { draft = note }
+            Button(note.isHighlightOnly ? L10n.text("Удалить выделение…") : L10n.text("Удалить заметку…"), role: .destructive) { toDelete = note }
         }
         .accessibilityAddTraits(current ? .isSelected : [])
     }
@@ -364,40 +364,40 @@ struct ReaderView: View {
             Button { step(-1) } label: { Text("<") }
                 .buttonStyle(DeckButton())
                 .disabled(position.unit <= 0)
-                .help("Предыдущая страница или раздел (←)")
-                .accessibilityLabel("Предыдущая страница или раздел")
+                .help(L10n.text("Предыдущая страница или раздел (←)"))
+                .accessibilityLabel(L10n.text("Предыдущая страница или раздел"))
             locationPicker
             Button { step(1) } label: { Text(">") }
                 .buttonStyle(DeckButton())
                 .disabled(position.unit + 1 >= book.units)
-                .help("Следующая страница или раздел (→)")
-                .accessibilityLabel("Следующая страница или раздел")
+                .help(L10n.text("Следующая страница или раздел (→)"))
+                .accessibilityLabel(L10n.text("Следующая страница или раздел"))
             if book.format != .pdf {
                 Text("\(Int(position.unitProgress * 100))%")
                     .foregroundStyle(DeckColor.muted)
             }
             Spacer()
-            Button("Найти", action: showBookSearch)
+            Button(L10n.text("Найти"), action: showBookSearch)
                 .buttonStyle(DeckButton())
-                .help("Поиск по тексту книги (⌘F)")
-            Button("Назад к чтению", action: returnToReading)
+                .help(L10n.text("Поиск по тексту книги (⌘F)"))
+            Button(L10n.text("Назад к чтению"), action: returnToReading)
                 .buttonStyle(DeckButton())
                 .disabled(returnLocations.isEmpty)
-                .help("Вернуться к месту перед переходом (⌥⌘←)")
+                .help(L10n.text("Вернуться к месту перед переходом (⌥⌘←)"))
             Button { shiftNote(-1) } label: {
-                Text("^ Пред.")
+                Text(L10n.text("^ Пред."))
             }
             .buttonStyle(DeckButton())
             .keyboardShortcut(.upArrow, modifiers: [.command, .option])
             .disabled(orderedNotes.isEmpty)
-            .help("Предыдущая заметка (⌥⌘↑)")
+            .help(L10n.text("Предыдущая заметка (⌥⌘↑)"))
             Button { shiftNote(1) } label: {
-                Text("v След.")
+                Text(L10n.text("v След."))
             }
             .buttonStyle(DeckButton())
             .keyboardShortcut(.downArrow, modifiers: [.command, .option])
             .disabled(orderedNotes.isEmpty)
-            .help("Следующая заметка (⌥⌘↓)")
+            .help(L10n.text("Следующая заметка (⌥⌘↓)"))
         }
         .font(.system(size: 11, design: .monospaced))
         .padding(.horizontal, 15)
@@ -413,10 +413,10 @@ struct ReaderView: View {
                 Text("\(position.unit + 1) / \(book.units)")
             }
             .buttonStyle(DeckButton())
-            .help("Перейти на страницу (⌘G)")
+            .help(L10n.text("Перейти на страницу (⌘G)"))
         } else if book.units > 1 {
             Menu {
-                Button("Перейти по номеру…", action: showLocationPicker)
+                Button(L10n.text("Перейти по номеру…"), action: showLocationPicker)
                 Divider()
                 ForEach(Array(book.chapters.enumerated()), id: \.offset) { index, chapter in
                     Button(chapter.title) { jumpFromReading(to: ReadingPosition(unit: index)) }
@@ -431,19 +431,19 @@ struct ReaderView: View {
     }
 
     private var locationSheet: some View {
-        let label = book.format == .pdf ? "Номер страницы" : "Номер раздела"
+        let label = book.format == .pdf ? L10n.text("Номер страницы") : L10n.text("Номер раздела")
         return VStack(alignment: .leading, spacing: 12) {
             Text(label).font(.headline)
             TextField("1–\(book.units)", text: $locationInput)
                 .accessibilityLabel(label)
                 .focused($locationFieldFocused)
                 .onSubmit(goToLocation)
-            Text("От 1 до \(book.units)").foregroundStyle(.secondary)
+            Text(L10n.text("От 1 до %@", String(describing: book.units))).foregroundStyle(.secondary)
             HStack {
                 Spacer()
-                Button("Отмена", role: .cancel) { showingLocationPicker = false }
+                Button(L10n.text("Отмена"), role: .cancel) { showingLocationPicker = false }
                     .keyboardShortcut(.cancelAction)
-                Button("Перейти", action: goToLocation)
+                Button(L10n.text("Перейти"), action: goToLocation)
                     .disabled(locationNumber == nil)
             }
         }
@@ -531,7 +531,7 @@ struct ReaderView: View {
     private func pickHighlight() {
         captured { capture in
             guard !capture.quote.isEmpty else {
-                library.message = "Сначала выдели текст в книге, затем выбери цвет."
+                library.message = L10n.text("Сначала выдели текст в книге, затем выбери цвет.")
                 return
             }
             highlightDraft = note(for: capture)
@@ -635,7 +635,7 @@ private struct NoteEditor: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Заметка").font(.headline)
+                Text(L10n.text("Заметка")).font(.headline)
                 Spacer()
                 Text(location).foregroundStyle(.secondary).lineLimit(1)
             }
@@ -645,7 +645,7 @@ private struct NoteEditor: View {
                     .foregroundStyle(DeckColor.type)
                     .lineLimit(4)
                 HStack(spacing: 9) {
-                    Text("Цвет").font(.system(size: 11, design: .monospaced))
+                    Text(L10n.text("Цвет")).font(.system(size: 11, design: .monospaced))
                         .foregroundStyle(DeckColor.muted)
                     HighlightPalette(selection: note.highlight, canClear: true) { note.highlight = $0 }
                 }
@@ -658,11 +658,11 @@ private struct NoteEditor: View {
                 .overlay(Rectangle().strokeBorder(focused ? DeckColor.type : DeckColor.rule))
                 .frame(height: 128)
                 .focused($focused)
-                .accessibilityLabel("Текст заметки")
+                .accessibilityLabel(L10n.text("Текст заметки"))
             HStack {
                 Spacer()
-                Button("Отмена", role: .cancel) { dismiss() }
-                Button("Сохранить") {
+                Button(L10n.text("Отмена"), role: .cancel) { dismiss() }
+                Button(L10n.text("Сохранить")) {
                     note.text = note.text.trimmingCharacters(in: .whitespacesAndNewlines)
                     save(note)
                     dismiss()
@@ -693,8 +693,8 @@ private struct HighlightPalette: View {
                         .overlay(Rectangle().strokeBorder(selection == nil ? DeckColor.type : DeckColor.rule))
                 }
                 .buttonStyle(.plain)
-                .help("Без цвета")
-                .accessibilityLabel("Без цвета")
+                .help(L10n.text("Без цвета"))
+                .accessibilityLabel(L10n.text("Без цвета"))
                 .accessibilityAddTraits(selection == nil ? .isSelected : [])
             }
             ForEach(HighlightColor.allCases) { color in

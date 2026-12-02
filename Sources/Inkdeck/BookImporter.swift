@@ -9,16 +9,16 @@ import ZIPFoundation
 enum BookImporter {
     static func prepare(_ source: URL, in library: URL, excluding fingerprints: Set<String>) throws -> Book? {
         guard let format = BookFormat(fileExtension: source.pathExtension) else {
-            throw InkdeckError.message("Выбери файл PDF, EPUB, DOCX или FB2.")
+            throw InkdeckError.message(L10n.text("Выбери файл PDF, EPUB, DOCX или FB2."))
         }
         let accessing = source.startAccessingSecurityScopedResource()
         defer { if accessing { source.stopAccessingSecurityScopedResource() } }
         let keys: Set<URLResourceKey> = [.fileSizeKey, .contentModificationDateKey, .creationDateKey, .isRegularFileKey]
         let metadata = try URL(fileURLWithPath: source.path).resourceValues(forKeys: keys)
-        guard metadata.isRegularFile == true else { throw InkdeckError.message("Ожидался обычный файл книги.") }
+        guard metadata.isRegularFile == true else { throw InkdeckError.message(L10n.text("Ожидался обычный файл книги.")) }
         let maximum = format == .pdf ? 1_000_000_000 : (format == .epub ? 512_000_000 : 160_000_000)
         guard let size = metadata.fileSize, size > 0, size <= maximum else {
-            throw InkdeckError.message("Файл книги пуст или превышает допустимый размер.")
+            throw InkdeckError.message(L10n.text("Файл книги пуст или превышает допустимый размер."))
         }
 
         let id = UUID()
@@ -31,7 +31,7 @@ enum BookImporter {
             let fingerprint = try copyAndFingerprint(source, to: original, maximum: maximum)
             let afterCopy = try URL(fileURLWithPath: source.path).resourceValues(forKeys: keys)
             guard BookFolder.Stamp(metadata) == BookFolder.Stamp(afterCopy) else {
-                throw InkdeckError.message("Файл изменился во время чтения. Повтори импорт.")
+                throw InkdeckError.message(L10n.text("Файл изменился во время чтения. Повтори импорт."))
             }
             if fingerprints.contains(fingerprint) {
                 try fm.removeItem(at: directory)
@@ -41,13 +41,13 @@ enum BookImporter {
             switch format {
             case .pdf:
                 guard let document = PDFDocument(url: original) else {
-                    throw InkdeckError.message("Не удалось прочитать PDF. Проверь, открывается ли он в «Просмотре».")
+                    throw InkdeckError.message(L10n.text("Не удалось прочитать PDF. Проверь, открывается ли он в «Просмотре»."))
                 }
                 guard !document.isLocked else {
-                    throw InkdeckError.message("PDF защищён паролем. Импортируй незаблокированную копию.")
+                    throw InkdeckError.message(L10n.text("PDF защищён паролем. Импортируй незаблокированную копию."))
                 }
                 guard document.pageCount > 0 else {
-                    throw InkdeckError.message("В PDF нет страниц.")
+                    throw InkdeckError.message(L10n.text("В PDF нет страниц."))
                 }
                 let attributes = document.documentAttributes ?? [:]
                 let thumbnail = document.page(at: 0)?.thumbnail(of: NSSize(width: 330, height: 480), for: .cropBox)
@@ -102,7 +102,7 @@ enum BookImporter {
         var remaining = maximum
         var hash = SHA256()
         while let chunk = try handle.read(upToCount: 1_048_576), !chunk.isEmpty {
-            guard chunk.count <= remaining else { throw InkdeckError.message("Файл книги превышает допустимый размер.") }
+            guard chunk.count <= remaining else { throw InkdeckError.message(L10n.text("Файл книги превышает допустимый размер.")) }
             try output.write(contentsOf: chunk)
             remaining -= chunk.count
             hash.update(data: chunk)
@@ -119,11 +119,11 @@ enum BookImporter {
         var budget = BookArchive(maximumOutput: 512_000_000)
         for entry in archive where entry.type == .file {
             guard BookArchive.components(of: entry.path) != nil else {
-                throw InkdeckError.message("В EPUB есть недопустимый путь к файлу.")
+                throw InkdeckError.message(L10n.text("В EPUB есть недопустимый путь к файлу."))
             }
             count += 1
             guard count <= 15_000 else {
-                throw InkdeckError.message("EPUB слишком велик для импорта.")
+                throw InkdeckError.message(L10n.text("EPUB слишком велик для импорта."))
             }
             let output = pages.appendingPathComponent(entry.path)
             try budget.extract(entry, from: archive, to: output, entryLimit: 64_000_000)
@@ -131,7 +131,7 @@ enum BookImporter {
 
         let container = try BookXML(url: pages.appendingPathComponent("META-INF/container.xml"))
         guard let path = container.packagePath, let package = resolve(path, from: pages, within: pages) else {
-            throw InkdeckError.message("В EPUB не найдено описание книги.")
+            throw InkdeckError.message(L10n.text("В EPUB не найдено описание книги."))
         }
         let directory = package.deletingLastPathComponent()
         let opf = try BookXML(url: package)
@@ -155,10 +155,10 @@ enum BookImporter {
             let path = String(file.path.dropFirst(pages.path.count + 1))
             return Chapter(path: path, title: chapterTitles[file.path] ?? "")
         }.enumerated().map { index, chapter in
-            Chapter(path: chapter.path, title: clean(chapter.title) ?? "Раздел \(index + 1)")
+            Chapter(path: chapter.path, title: clean(chapter.title) ?? L10n.text("Раздел %@", String(describing: index + 1)))
         }
         guard !chapters.isEmpty else {
-            throw InkdeckError.message("В EPUB не найдено доступных разделов для чтения.")
+            throw InkdeckError.message(L10n.text("В EPUB не найдено доступных разделов для чтения."))
         }
         let coverItem = opf.coverID.flatMap { opf.manifest[$0] }
             ?? opf.manifest.values.first(where: { $0.properties.split(separator: " ").contains("cover-image") })
@@ -261,7 +261,7 @@ private final class BookXML: NSObject, XMLParserDelegate {
 
     convenience init(url: URL) throws {
         let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
-        guard size <= 16_000_000 else { throw InkdeckError.message("Файл метаданных книги слишком велик.") }
+        guard size <= 16_000_000 else { throw InkdeckError.message(L10n.text("Файл метаданных книги слишком велик.")) }
         try self.init(data: Data(contentsOf: url, options: .mappedIfSafe))
     }
 
@@ -273,7 +273,7 @@ private final class BookXML: NSObject, XMLParserDelegate {
         parser.shouldResolveExternalEntities = false
         parser.delegate = self
         guard parser.parse() else {
-            throw InkdeckError.message("Не удалось прочитать метаданные книги.")
+            throw InkdeckError.message(L10n.text("Не удалось прочитать метаданные книги."))
         }
     }
 

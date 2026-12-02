@@ -19,16 +19,16 @@ enum BookXMLPolicy {
                 // A plain DOCTYPE is common in older EPUB packages. External DTDs are never
                 // loaded (no XML_PARSE_DTDLOAD/NONET), so only entity references must be refused.
                 if type == XML_READER_TYPE_ENTITY_REFERENCE.rawValue {
-                    throw InkdeckError.message("Книга содержит неподдерживаемые объявления XML.")
+                    throw InkdeckError.message(L10n.text("Книга содержит неподдерживаемые объявления XML."))
                 }
                 nodes += 1
                 guard nodes <= 650_000, xmlTextReaderDepth(reader) <= 80 else {
-                    throw InkdeckError.message("Структура XML книги слишком сложна.")
+                    throw InkdeckError.message(L10n.text("Структура XML книги слишком сложна."))
                 }
                 if type == XML_READER_TYPE_ELEMENT.rawValue { try checkElement(reader) }
             }
         }
     }
 
-    private static var invalid: InkdeckError { .message("Не удалось прочитать XML книги.") }
+    private static var invalid: InkdeckError { .message(L10n.text("Не удалось прочитать XML книги.")) }
 }

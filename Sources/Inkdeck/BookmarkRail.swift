@@ -29,8 +29,8 @@ struct BookmarkRail: View {
                     .accessibilityHidden(true)
                 Button(action: toggle) { badge("+") }
                     .buttonStyle(.plain)
-                    .help("Поставить или убрать закладку (B)")
-                    .accessibilityLabel("Поставить или убрать закладку")
+                    .help(L10n.text("Поставить или убрать закладку (B)"))
+                    .accessibilityLabel(L10n.text("Поставить или убрать закладку"))
                     .position(x: geometry.size.width / 2, y: 13)
                 ForEach(groups.keys.sorted(), id: \.self) { row in
                     if let marks = groups[row], let first = marks.first {
@@ -44,7 +44,7 @@ struct BookmarkRail: View {
         .frame(width: 29)
         .background(DeckColor.panel)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Закладки")
+        .accessibilityLabel(L10n.text("Закладки"))
     }
 
     @ViewBuilder
@@ -53,21 +53,21 @@ struct BookmarkRail: View {
             Button { open(first) } label: { badge("[>") }
                 .buttonStyle(.plain)
                 .help(caption(first))
-                .accessibilityLabel("Закладка: \(caption(first))")
-                .contextMenu { Button("Убрать закладку") { remove(first) } }
+                .accessibilityLabel(L10n.text("Закладка: %@", String(describing: caption(first))))
+                .contextMenu { Button(L10n.text("Убрать закладку")) { remove(first) } }
         } else {
             Menu {
                 ForEach(marks) { mark in Button(caption(mark)) { open(mark) } }
                 Divider()
-                Menu("Убрать закладку") {
+                Menu(L10n.text("Убрать закладку")) {
                     ForEach(marks) { mark in Button(caption(mark)) { remove(mark) } }
                 }
             } label: { badge("[>+") }
             .menuStyle(.borderlessButton)
             .menuIndicator(.hidden)
             .frame(width: 28, height: 17)
-            .help("Закладок рядом: \(marks.count)")
-            .accessibilityLabel("Закладок рядом: \(marks.count)")
+            .help(L10n.text("Закладок рядом: %@", String(describing: marks.count)))
+            .accessibilityLabel(L10n.text("Закладок рядом: %@", String(describing: marks.count)))
         }
     }
 

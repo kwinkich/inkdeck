@@ -12,23 +12,23 @@ struct TextLayoutEditor: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Настройки текста").font(.headline)
-                Text("Только для этой книги")
+                Text(L10n.text("Настройки текста")).font(.headline)
+                Text(L10n.text("Только для этой книги"))
                     .font(.subheadline)
                     .foregroundStyle(DeckColor.muted)
             }
-            control("Размер текста", value: $draft.scale, range: BookTextLayout.scaleRange, step: 5,
+            control(L10n.text("Размер текста"), value: $draft.scale, range: BookTextLayout.scaleRange, step: 5,
                     display: "\(Int(draft.scale))%")
-            control("Ширина колонки", value: $draft.width, range: BookTextLayout.widthRange, step: 1,
+            control(L10n.text("Ширина колонки"), value: $draft.width, range: BookTextLayout.widthRange, step: 1,
                     display: "\(Int((draft.width / BookTextLayout.standard.width * 100).rounded()))%")
-            control("Межстрочный интервал", value: $draft.spacing, range: BookTextLayout.spacingRange, step: 1,
+            control(L10n.text("Межстрочный интервал"), value: $draft.spacing, range: BookTextLayout.spacingRange, step: 1,
                     display: (draft.spacing / 100).formatted(.number.precision(.fractionLength(2))))
             HStack {
-                Button("Сбросить") { draft = .standard }
+                Button(L10n.text("Сбросить")) { draft = .standard }
                     .buttonStyle(DeckButton())
                     .disabled(draft == .standard)
                 Spacer()
-                Button("Применить") { apply(draft) }
+                Button(L10n.text("Применить")) { apply(draft) }
                     .buttonStyle(DeckButton(strong: true))
                     .keyboardShortcut(.defaultAction)
             }

@@ -18,7 +18,7 @@ enum WordConverter {
         for entry in source where entry.type != .directory {
             count += 1
             guard entry.type == .file, BookArchive.components(of: entry.path) != nil else {
-                throw InkdeckError.message("В DOCX есть недопустимый путь к файлу.")
+                throw InkdeckError.message(L10n.text("В DOCX есть недопустимый путь к файлу."))
             }
             guard count <= 12_000 else { throw BookArchive.tooLarge }
             let file = expanded.appendingPathComponent(entry.path)
@@ -37,7 +37,7 @@ enum WordConverter {
             }
             try verified.addEntry(with: entry.path, relativeTo: expanded, compressionMethod: .deflate)
         }
-        guard count > 0 else { throw InkdeckError.message("В DOCX нет документов для чтения.") }
+        guard count > 0 else { throw InkdeckError.message(L10n.text("В DOCX нет документов для чтения.")) }
         try fm.createDirectory(at: html.deletingLastPathComponent(), withIntermediateDirectories: true)
         try render(verifiedURL, to: html)
         return metadata
@@ -66,7 +66,7 @@ enum WordConverter {
         // Hyperlinks are just emitted into the converted HTML and are never fetched
         // by the converter. Every other external target is refused before textutil runs.
         guard hyperlink || (!externalMode && !hasScheme) else {
-            throw InkdeckError.message("DOCX с внешними вложениями не поддерживается.")
+            throw InkdeckError.message(L10n.text("DOCX с внешними вложениями не поддерживается."))
         }
     }
 
@@ -81,12 +81,12 @@ enum WordConverter {
                 maximumOutput: 48_000_000
             )
         } catch BoundedCommand.Failure.timedOut {
-            throw InkdeckError.message("Преобразование DOCX заняло слишком много времени.")
+            throw InkdeckError.message(L10n.text("Преобразование DOCX заняло слишком много времени."))
         } catch BoundedCommand.Failure.outputTooLarge {
             throw BookArchive.tooLarge
         }
         guard result.status == 0, !result.data.isEmpty else {
-            throw InkdeckError.message("Не удалось прочитать DOCX. Попробуй открыть его в Pages и сохранить заново.")
+            throw InkdeckError.message(L10n.text("Не удалось прочитать DOCX. Попробуй открыть его в Pages и сохранить заново."))
         }
         try result.data.write(to: html, options: .atomic)
     }

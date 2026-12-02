@@ -18,7 +18,7 @@ enum FB2Importer {
     static func unpack(_ url: URL, into pages: URL, bookDirectory: URL) throws -> Contents {
         let data = try Data(contentsOf: url, options: .mappedIfSafe)
         guard data.count <= 160_000_000 else {
-            throw InkdeckError.message("FB2 слишком большой для импорта.")
+            throw InkdeckError.message(L10n.text("FB2 слишком большой для импорта."))
         }
         let xml = normalizedXML(data)
         try BookXMLPolicy.inspect(xml)
@@ -26,10 +26,10 @@ enum FB2Importer {
         do {
             document = try XMLDocument(data: xml, options: [.nodeLoadExternalEntitiesNever])
         } catch {
-            throw InkdeckError.message("Не удалось прочитать FB2. Проверь, что это корректный XML-файл.")
+            throw InkdeckError.message(L10n.text("Не удалось прочитать FB2. Проверь, что это корректный XML-файл."))
         }
         guard let root = document.rootElement(), local(root) == "FictionBook" else {
-            throw InkdeckError.message("В файле нет корневого элемента FictionBook.")
+            throw InkdeckError.message(L10n.text("В файле нет корневого элемента FictionBook."))
         }
 
         let fm = FileManager.default
@@ -53,7 +53,7 @@ enum FB2Importer {
 
         let bodies = children(root, named: "body")
         guard !bodies.isEmpty else {
-            throw InkdeckError.message("В FB2 не найдено текста книги.")
+            throw InkdeckError.message(L10n.text("В FB2 не найдено текста книги."))
         }
         let mainBody = bodies.first {
             (($0.attribute(forName: "name")?.stringValue) ?? "").lowercased() != "notes"
@@ -73,7 +73,7 @@ enum FB2Importer {
                 name = displayTitle(title)
             } else {
                 untitled += 1
-                name = "Раздел \(untitled)"
+                name = L10n.text("Раздел %@", String(describing: untitled))
             }
             let file = String(format: "chapter-%03d.html", chapterNumber)
             sources.append(Source(title: name, nodes: nodes, file: file))
@@ -117,7 +117,7 @@ enum FB2Importer {
             let title = pending.compactMap { $0 as? XMLElement }
                 .first { local($0) == "title" }
                 .flatMap(titleText)
-            _ = addSource(title ?? "Начало", pending)
+            _ = addSource(title ?? L10n.text("Начало"), pending)
         }
         for node in mainBody.children ?? [] {
             if let element = node as? XMLElement, local(element) == "section" {
@@ -129,12 +129,12 @@ enum FB2Importer {
         }
         flushPending()
         guard !sources.isEmpty else {
-            throw InkdeckError.message("В FB2 не найдено разделов для чтения.")
+            throw InkdeckError.message(L10n.text("В FB2 не найдено разделов для чтения."))
         }
-        guard sources.count <= 4_096 else { throw InkdeckError.message("В FB2 слишком много разделов.") }
+        guard sources.count <= 4_096 else { throw InkdeckError.message(L10n.text("В FB2 слишком много разделов.")) }
 
         if let notesBody, hasOwnProse(notesBody.children ?? []) {
-            sources.append(Source(title: "Примечания", nodes: notesBody.children ?? [], file: "notes.html"))
+            sources.append(Source(title: L10n.text("Примечания"), nodes: notesBody.children ?? [], file: "notes.html"))
         }
 
         if let bodyID = mainBody.attribute(forName: "id")?.stringValue, !bodyID.isEmpty,
@@ -154,7 +154,7 @@ enum FB2Importer {
             let html = page(title: source.title, body: body)
             let content = Data(html.utf8)
             guard content.count <= min(htmlBudget, 24_000_000) else {
-                throw InkdeckError.message("Текст FB2 превышает допустимый объём.")
+                throw InkdeckError.message(L10n.text("Текст FB2 превышает допустимый объём."))
             }
             htmlBudget -= content.count
             try content.write(to: pages.appendingPathComponent(source.file), options: .atomic)
