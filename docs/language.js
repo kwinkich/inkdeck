@@ -14,6 +14,7 @@
     if (pathname.startsWith("/ru/")) return pathname;
     if (pathname === "/install.html" || pathname === "/privacy.html") return `/ru${pathname}`;
     if (pathname.startsWith("/press/")) return "/ru/press/";
+    if (pathname.startsWith("/guides/")) return `/ru${pathname}`;
     return "/ru/";
   }
 
@@ -22,6 +23,7 @@
     if (pathname.startsWith("/ru/install.html")) return "/install.html";
     if (pathname.startsWith("/ru/privacy.html")) return "/privacy.html";
     if (pathname.startsWith("/ru/press/")) return "/press/";
+    if (pathname.startsWith("/ru/guides/")) return pathname.slice(3);
     return "/";
   }
 

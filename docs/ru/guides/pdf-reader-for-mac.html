@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Читалка PDF для Mac с выделениями и заметками — Гайд Inkdeck</title>
+  <meta name="description" content="Как читать и делать пометки в PDF на Mac. Сравнение Preview, Adobe Acrobat и Inkdeck: как выделять текст, хранить заметки и экспортировать их в Markdown.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://inkdeck.space/ru/guides/pdf-reader-for-mac.html">
+  <link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/guides/pdf-reader-for-mac.html">
+  <link rel="alternate" hreflang="en" href="https://inkdeck.space/guides/pdf-reader-for-mac.html">
+  <link rel="alternate" hreflang="x-default" href="https://inkdeck.space/guides/pdf-reader-for-mac.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Inkdeck">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Читалка PDF для Mac с выделениями и заметками">
+  <meta property="og:description" content="Preview, Adobe Acrobat или читалка с фокусом на заметках? Практический гайд по работе с PDF на macOS без потери заметок.">
+  <meta property="og:url" content="https://inkdeck.space/ru/guides/pdf-reader-for-mac.html">
+  <meta property="og:image" content="https://inkdeck.space/assets/screenshot-reader.png">
+  <meta property="og:image:alt" content="PDF открыт в Inkdeck на Mac с выделенным фрагментом и заметками">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Читалка PDF для Mac с выделениями и заметками">
+  <meta name="twitter:description" content="Как выделять текст и вести заметки в PDF на macOS и какое приложение лучше подходит для задачи.">
+  <meta name="twitter:image" content="https://inkdeck.space/assets/screenshot-reader.png">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Читалка PDF для Mac с выделениями и заметками",
+    "description": "Как читать и делать пометки в PDF на Mac. Сравнение Preview, Adobe Acrobat и Inkdeck: как выделять текст, хранить заметки и экспортировать их в Markdown.",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "inLanguage": "ru",
+    "author": { "@type": "Person", "name": "kwinkich", "url": "https://github.com/kwinkich" },
+    "publisher": { "@type": "Organization", "name": "Inkdeck", "url": "https://inkdeck.space/ru/" },
+    "mainEntityOfPage": "https://inkdeck.space/ru/guides/pdf-reader-for-mac.html",
+    "image": "https://inkdeck.space/assets/screenshot-reader.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inkdeck", "item": "https://inkdeck.space/ru/" },
+      { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://inkdeck.space/ru/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "Читалка PDF для Mac", "item": "https://inkdeck.space/ru/guides/pdf-reader-for-mac.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page guide">
+    <header class="top">
+      <div class="mark">INKDECK</div>
+      <nav class="nav">
+        <a href="../">Главная</a>
+        <a href="./" aria-current="page">Гайды</a>
+        <a href="../install.html">Установка</a>
+        <a href="../privacy.html">Приватность</a>
+      </nav>
+    </header>
+
+    <p class="breadcrumb"><a href="../">Главная</a> / <a href="./">Гайды</a> / Читалка PDF для Mac</p>
+
+    <h1>Читалка PDF для Mac: выделения, пометки и заметки</h1>
+    <p class="lede">Открыть PDF может любой Mac. Сложнее сохранить выделения и заметки так, чтобы к ним можно было вернуться через полгода. Сравниваем встроенный вариант, профессиональный комбайн и читалку для заметок.</p>
+    <p class="guide-meta"><span>Обновлено 2 декабря 2026</span><span>7 мин чтения</span></p>
+
+    <div class="guide-body">
+      <div class="answer">
+        <p><strong>КОРОТКИЙ ОТВЕТ</strong><br>Используйте <strong>Preview («Просмотр»)</strong> для быстрых пометок и подписей. Используйте <strong>Adobe Acrobat</strong>, если нужны формы, скрытие текста (redaction) или рисование от руки. Используйте <strong>Inkdeck</strong>, если читаете длинные PDF и хотите собирать выделения и заметки в одном месте с экспортом в Markdown.</p>
+      </div>
+
+      <div class="toc">
+        <p>НА ЭТОЙ СТРАНИЦЕ</p>
+        <ol>
+          <li><a href="#annotate">Что значит аннотировать PDF на Mac</a></li>
+          <li><a href="#options">Preview, Acrobat или Inkdeck</a></li>
+          <li><a href="#workflow">Как выделять и писать заметки в Inkdeck</a></li>
+          <li><a href="#export">Как выгрузить заметки из приложения</a></li>
+          <li><a href="#limits">Ограничения и честные компромиссы</a></li>
+          <li><a href="#faq">Частые вопросы</a></li>
+        </ol>
+      </div>
+
+      <h2 id="annotate">Что значит аннотировать PDF на Mac</h2>
+      <p>PDF умеет хранить аннотации отдельными объектами: выделение фрагмента текста, стикер с заметкой, нарисованную линию, подпись. Исходное содержимое страницы при этом не меняется. Большинство программ на Mac читают эти объекты, но работают с ними по-разному.</p>
+      <p>Обычно смешивают две разные задачи:</p>
+      <ul>
+        <li><strong>Разметка документа</strong> — подписать договор, обвести схему, заполнить форму.</li>
+        <li><strong>Чтение с заметками</strong> — выделить тезис, записать мысль и найти её снова спустя месяцы.</li>
+      </ul>
+      <p>Preview и Acrobat сильны в первой задаче. Inkdeck сделан для второй.</p>
+
+      <div class="callout">
+        <p><strong>Нужен текстовый слой.</strong> Выделение текста работает только тогда, когда в PDF есть реальный текст. Отсканированная страница — это картинка; без OCR выделять там нечего. Inkdeck не делает распознавание текста.</p>
+      </div>
+
+      <h2 id="options">Preview, Acrobat или Inkdeck</h2>
+
+      <h3>Preview — бесплатный и уже встроен</h3>
+      <p>Preview открывает PDF мгновенно. Панель разметки добавляет выделения, подчёркивания, текстовые блоки, фигуры, подписи и рисование от руки. Для формы или быстрой подписи это самый короткий путь.</p>
+      <p>Слабое место — поиск по мыслям. Выделения живут внутри каждого отдельного PDF, и общего обзора заметок по библиотеке нет. Если вы прочитали двадцать статей, ваши заметки разбросаны по двадцати файлам.</p>
+
+      <h3>Adobe Acrobat — профессиональный инструмент</h3>
+      <p>Acrobat — стандарт для форм, скрытия конфиденциальных данных, проверки доступности и точного редактирования страниц. Он закрывает сложные рабочие процессы, с которыми маленькая читалка не конкурирует.</p>
+      <p>При этом это тяжёлый продукт по подписке. Чтобы прочитать главу книги и оставить три заметки, почти вся эта функциональность остаётся невостребованной.</p>
+
+      <h3>Inkdeck — читалка, где заметки — часть книги</h3>
+      <p>Inkdeck использует системный PDFKit для отрисовки страниц. Вы выделяете текст, выбираете один из пяти цветов и пишете заметку. Заметка привязывается к фрагменту, появляется на боковой панели и ищется через <code>⌘K</code> по всей полке. Карта заметок вдоль края страницы показывает, где в документе оставлены пометки.</p>
+      <p>PDF лежат на одной полке с EPUB, FB2 и DOCX. Приложение полностью локальное: файлы и заметки остаются на Mac, без аккаунта и телеметрии.</p>
+
+      <figure>
+        <img src="../../assets/screenshot-shelf.png" alt="Полка Inkdeck на macOS с обложками книг, прогрессом чтения и количеством заметок" width="1680" height="1020" loading="lazy" decoding="async">
+        <figcaption>PDF — такая же книга на полке. Прогресс чтения и число заметок всегда видны на карточке.</figcaption>
+      </figure>
+
+      <h2 id="workflow">Как выделять и писать заметки в Inkdeck</h2>
+      <ol>
+        <li><strong>Добавьте PDF.</strong> Перетащите файл на полку, нажмите <code>⌘O</code> или выберите папку через <em>Источник → Выбрать папку</em>. Подпапки тоже сканируются.</li>
+        <li><strong>Выделите текст.</strong> Выберите фразу и нажмите <code>⇧⌘H</code> или кнопку <em>Выделить</em>. Доступно пять цветов.</li>
+        <li><strong>Напишите заметку.</strong> Нажмите <code>⌘N</code> — выделенный текст автоматически вставится как цитата. Сохраните через <code>⌘↩</code>.</li>
+        <li><strong>Переключайтесь между мыслями.</strong> Используйте <code>⌥⌘↑</code> и <code>⌥⌘↓</code>, чтобы переходить между заметками по порядку чтения. <code>⌘⇧D</code> открывает «Стол читателя» со всеми цитатами и заметками из книги.</li>
+        <li><strong>Ищите по всей библиотеке.</strong> <code>⌘K</code> ищет по названиям, авторам, заметкам и цитатам. Самый быстрый способ найти идею, когда вы уже не помните имя файла.</li>
+      </ol>
+      <p>Для чистого экрана нажмите <code>F</code> — панели и карта заметок скроются; <code>Esc</code> вернёт их обратно. Кнопка <code>◐</code> включает «Ночную бумагу», приглушающую всю страницу целиком, включая иллюстрации.</p>
+
+      <h2 id="export">Как выгрузить заметки из приложения</h2>
+      <p>Заметки полезны только тогда, когда их можно забрать с собой. Inkdeck экспортирует:</p>
+      <ul>
+        <li><strong>Markdown</strong> — цитаты и заметки в виде текста, готового для Obsidian, Bear или обычного файла.</li>
+        <li><strong>TXT</strong> — самый простой переносимый формат.</li>
+        <li><strong>JSON-архив Inkdeck</strong> — резервная копия, сохраняющая привязку заметки к фрагменту и цвета выделений. Повторный импорт в ту же версию книги не создаёт дубликатов.</li>
+      </ul>
+      <p>Так читалка остаётся инструментом, а не ловушкой: книга остаётся обычным PDF, а заметки — читаемым текстом.</p>
+
+      <h2 id="limits">Ограничения и честные компромиссы</h2>
+      <ul>
+        <li><strong>Нет OCR.</strong> Отсканированным PDF нужен текстовый слой, чтобы работали выделение и поиск внутри книги.</li>
+        <li><strong>Нет рисования от руки.</strong> Inkdeck создан для текстовых выделений и письменных заметок. Если нужно рисовать на странице, делать пометки на фото или ставить подпись стилусом — используйте Preview или Acrobat.</li>
+        <li><strong>Нет форм и redaction.</strong> Это задача для Acrobat.</li>
+        <li><strong>Нет облачной синхронизации.</strong> Библиотека хранится в <code>~/Library/Application Support/Inkdeck/</code>. Для переноса используйте JSON-архив или собственный бэкап.</li>
+      </ul>
+
+      <h2 id="compare">Быстрое сравнение</h2>
+      <table>
+        <thead>
+          <tr><th>Приложение</th><th>Для чего лучше</th><th>Выделения и заметки</th><th>Экспорт</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Preview</td><td>Подписи, быстрая разметка</td><td>Внутри файла; нет общего списка</td><td>Аннотации остаются в PDF</td></tr>
+          <tr><td>Acrobat</td><td>Формы, redaction, про-задачи</td><td>Богатые</td><td>Различные форматы, по подписке</td></tr>
+          <tr><td>Inkdeck</td><td>Долгое чтение с заметками</td><td>5 цветов, заметки, поиск, карта заметок</td><td>Markdown, TXT, JSON</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="faq">Частые вопросы</h2>
+      <h3>Можно ли выделять текст в отсканированном PDF на Mac?</h3>
+      <p>Только после OCR, которое добавит текстовый слой. Preview, Acrobat и Inkdeck требуют выделяемый текст. Acrobat умеет запускать OCR; Preview и Inkdeck — нет.</p>
+
+      <h3>Изменяет ли Inkdeck сам файл PDF?</h3>
+      <p>Нет. Выделения и заметки хранятся в библиотеке Inkdeck, а не записываются внутрь исходного PDF. Исходный файл остаётся нетронутым. При необходимости выгрузите заметки в Markdown или JSON.</p>
+
+      <h3>Работает ли поиск внутри PDF?</h3>
+      <p>Да, по <code>⌘F</code>, если в PDF есть текстовый слой. В результатах показывается фрагмент текста и выполняется переход на нужную страницу.</p>
+
+      <h3>Есть ли бесплатная читалка PDF для Mac с заметками?</h3>
+      <p>Да. Preview бесплатен и встроен в систему. Inkdeck также бесплатен и открыт под лицензией MIT; он сфокусирован на сборе заметок по всей библиотеке.</p>
+
+      <div class="guide-cta">
+        <p><strong>Читайте следующий PDF в одном месте.</strong> Полка, выделения, заметки и экспорт в Markdown. Бесплатно, MIT, macOS 14+.</p>
+        <a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/latest">Скачать Inkdeck</a>
+      </div>
+
+      <section class="guide-related">
+        <h2>ЧИТАЙТЕ ДАЛЬШЕ</h2>
+        <div class="guide-cards">
+          <a class="guide-card" href="epub-reader-for-mac.html">
+            <span>ГАЙД</span>
+            <strong>Читалка EPUB для Mac</strong>
+            <p>Открывайте EPUB и храните выделения локально.</p>
+          </a>
+          <a class="guide-card" href="fb2-reader-for-mac.html">
+            <span>ГАЙД</span>
+            <strong>Как открыть FB2 на Mac</strong>
+            <p>Читать напрямую или конвертировать в EPUB.</p>
+          </a>
+          <a class="guide-card" href="../">
+            <span>ОБЗОР</span>
+            <strong>Что умеет Inkdeck</strong>
+            <p>Полка, читалка и панель заметок.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <a href="../">Inkdeck</a>
+      <a href="./">Гайды</a>
+      <a href="https://github.com/kwinkich/inkdeck">GitHub</a>
+      <a href="../privacy.html">Приватность</a>
+    </footer>
+  </div>
+  <script src="../../analytics.js" defer></script>
+  <script src="../../snow.js"></script>
+</body>
+</html>

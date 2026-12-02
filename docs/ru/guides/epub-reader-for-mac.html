@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Читалка EPUB для Mac: как открывать и читать книги EPUB</title>
+  <meta name="description" content="Практический гайд по чтению EPUB на Mac. Сравнение Apple Books, Calibre и Inkdeck: как открывать файлы EPUB, выделять фрагменты и хранить заметки локально.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://inkdeck.space/ru/guides/epub-reader-for-mac.html">
+  <link rel="alternate" hreflang="ru" href="https://inkdeck.space/ru/guides/epub-reader-for-mac.html">
+  <link rel="alternate" hreflang="en" href="https://inkdeck.space/guides/epub-reader-for-mac.html">
+  <link rel="alternate" hreflang="x-default" href="https://inkdeck.space/guides/epub-reader-for-mac.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Inkdeck">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Читалка EPUB для Mac: как открывать, читать и делать заметки">
+  <meta property="og:description" content="Apple Books, Calibre или Inkdeck? Понятный разбор чтения EPUB на macOS с локальными выделениями и заметками.">
+  <meta property="og:url" content="https://inkdeck.space/ru/guides/epub-reader-for-mac.html">
+  <meta property="og:image" content="https://inkdeck.space/assets/screenshot-reader.png">
+  <meta property="og:image:alt" content="Книга EPUB открыта в Inkdeck на Mac с выделением и заметками">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Читалка EPUB для Mac: как открывать и читать книги EPUB">
+  <meta name="twitter:description" content="Сравнение Apple Books, Calibre и Inkdeck для чтения EPUB на Mac с локальными заметками.">
+  <meta name="twitter:image" content="https://inkdeck.space/assets/screenshot-reader.png">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Читалка EPUB для Mac: как открывать, читать и делать заметки",
+    "description": "Практический гайд по чтению EPUB на Mac. Сравнение Apple Books, Calibre и Inkdeck: как открывать файлы EPUB, выделять фрагменты и хранить заметки локально.",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "inLanguage": "ru",
+    "author": { "@type": "Person", "name": "kwinkich", "url": "https://github.com/kwinkich" },
+    "publisher": { "@type": "Organization", "name": "Inkdeck", "url": "https://inkdeck.space/ru/" },
+    "mainEntityOfPage": "https://inkdeck.space/ru/guides/epub-reader-for-mac.html",
+    "image": "https://inkdeck.space/assets/screenshot-reader.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inkdeck", "item": "https://inkdeck.space/ru/" },
+      { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://inkdeck.space/ru/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "Читалка EPUB для Mac", "item": "https://inkdeck.space/ru/guides/epub-reader-for-mac.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page guide">
+    <header class="top">
+      <div class="mark">INKDECK</div>
+      <nav class="nav">
+        <a href="../">Главная</a>
+        <a href="./" aria-current="page">Гайды</a>
+        <a href="../install.html">Установка</a>
+        <a href="../privacy.html">Приватность</a>
+      </nav>
+    </header>
+
+    <p class="breadcrumb"><a href="../">Главная</a> / <a href="./">Гайды</a> / Читалка EPUB для Mac</p>
+
+    <h1>Читалка EPUB для Mac: как открывать, читать и делать заметки</h1>
+    <p class="lede">macOS умеет открывать файлы EPUB из коробки, но встроенный сценарий завязан на магазин Apple. В этом гайде — какие есть варианты и как читать с локальными выделениями и заметками.</p>
+    <p class="guide-meta"><span>Обновлено 2 декабря 2026</span><span>7 мин чтения</span></p>
+
+    <div class="guide-body">
+      <div class="answer">
+        <p><strong>КОРОТКИЙ ОТВЕТ</strong><br>Используйте <strong>Apple Books</strong> для покупок с DRM и синхронизации библиотеки. Используйте <strong>Inkdeck</strong>, если нужна спокойная читалка для Mac, которая хранит EPUB, выделения и заметки локально и умеет экспортировать их в Markdown. Используйте <strong>Calibre</strong>, если в первую очередь нужен конвертер и менеджер большой библиотеки.</p>
+      </div>
+
+      <div class="toc">
+        <p>НА ЭТОЙ СТРАНИЦЕ</p>
+        <ol>
+          <li><a href="#what-is-epub">Что такое файл EPUB</a></li>
+          <li><a href="#options">Три способа читать EPUB на Mac</a></li>
+          <li><a href="#inkdeck">Как открыть EPUB в Inkdeck</a></li>
+          <li><a href="#notes">Выделения, заметки и экспорт</a></li>
+          <li><a href="#limits">Что не поддерживается</a></li>
+          <li><a href="#faq">Частые вопросы</a></li>
+        </ol>
+      </div>
+
+      <h2 id="what-is-epub">Что такое файл EPUB</h2>
+      <p>EPUB — это открытый формат электронных книг. Файл <code>.epub</code> представляет собой ZIP-архив с текстом в XHTML, стилями CSS, картинками, шрифтами и метаданными вроде названия, автора и обложки. Текст переверстывается под экран, поэтому одна и та же книга нормально выглядит на телефоне, планшете и Mac.</p>
+      <p>Большинство книг выходят в EPUB 2 или EPUB 3. Inkdeck поддерживает EPUB 2, включая оглавление NCX и обложку из метаданных. Книги с фиксированной вёрсткой (fixed-layout), комиксы и файлы с DRM-защитой не входят в этот сценарий.</p>
+
+      <h2 id="options">Три способа читать EPUB на Mac</h2>
+
+      <h3>1. Apple Books — встроенный вариант</h3>
+      <p>Apple Books уже установлен на каждом Mac. Двойной клик по EPUB обычно открывает его именно там. Приложение синхронизирует покупки и позицию чтения через iCloud, что удобно, если вы также читаете с iPhone или iPad.</p>
+      <p>Обратная сторона: Books привязан к экосистеме Apple, библиотека не хранится как обычная папка, а заметки неудобно переносить в другие программы. Книги с DRM, купленные в Apple или другом магазине, открываются только в приложении с поддержкой соответствующего DRM.</p>
+
+      <h3>2. Calibre — менеджер библиотеки</h3>
+      <p>Calibre — бесплатный менеджер электронных книг с открытым исходным кодом. Он конвертирует форматы, правит метаданные и управляет огромными каталогами. Встроенный просмотрщик умеет открывать EPUB, и это лучший инструмент, если главная задача — конвертация или каталогизация.</p>
+      <p>Calibre мощный, но это в первую очередь комбайн для управления базой. Если хочется просто открыть книгу, выделить фразу и дописать заметку без возни с каталогом, интерфейс может казаться тяжёлым.</p>
+
+      <h3>3. Inkdeck — локальная читалка для чтения и заметок</h3>
+      <p>Inkdeck — небольшое приложение для Mac, построенное вокруг одного сценария: открыть книгу с полки, выделить фрагмент, написать заметку и потом вернуться к этому месту. EPUB, FB2, PDF и DOCX лежат на одной полке. Книги и заметки остаются на Mac; без аккаунтов, подписок и телеметрии.</p>
+
+      <figure>
+        <img src="../../assets/screenshot-reader.png" alt="Читалка Inkdeck на macOS: открытая книга EPUB, выделенный фрагмент и панель заметок" width="1680" height="1020" loading="lazy" decoding="async">
+        <figcaption>Inkdeck держит страницу, выделение и заметку в одном окне. Панель заметок можно скрыть, чтобы ничего не отвлекало от чтения.</figcaption>
+      </figure>
+
+      <h2 id="inkdeck">Как открыть EPUB в Inkdeck</h2>
+      <ol>
+        <li><strong>Скачайте и установите Inkdeck.</strong> Универсальная сборка работает на macOS 14 и новее (Apple Silicon и Intel). Приложение не подписано Developer ID, поэтому при первом запуске нужен правый клик → Открыть. Подробнее — в <a href="../install.html">инструкции по установке</a>.</li>
+        <li><strong>Добавьте книгу.</strong> Перетащите файл <code>.epub</code> на полку или нажмите <code>⌘O</code>. Можно также указать папку — Inkdeck найдёт EPUB, FB2, PDF и DOCX во всех подпапках.</li>
+        <li><strong>Откройте книгу и читайте.</strong> Последняя позиция сохраняется автоматически. Стрелки листают страницы или разделы, <code>⌘F</code> ищет по книге, <code>F</code> включает чистый режим без панелей.</li>
+        <li><strong>Настройте страницу.</strong> В EPUB кнопка <code>Aa</code> меняет размер шрифта, ширину колонки и межстрочный интервал. Кнопка <code>◐</code> включает «Ночную бумагу» для чтения в темноте.</li>
+      </ol>
+
+      <div class="callout">
+        <p><strong>Без конвертации.</strong> Inkdeck открывает EPUB напрямую. Если книга в другом формате, для конвертации по-прежнему лучше использовать Calibre, а получившийся EPUB добавить в Inkdeck.</p>
+      </div>
+
+      <h2 id="notes">Выделения, заметки и экспорт</h2>
+      <p>Выделите фразу и нажмите <code>⇧⌘H</code>, чтобы отметить её одним из пяти цветов. Нажмите <code>⌘N</code>, чтобы прикрепить заметку — выделенный текст автоматически станет цитатой. Все пометки отображаются на боковой панели и на карте заметок вдоль края страницы.</p>
+      <p>«Стол читателя» (<code>⌘⇧D</code>) собирает все цитаты и заметки из текущей книги в одном окне. Клик по записи возвращает к нужному месту в тексте. Готовые заметки можно экспортировать в Markdown или TXT, либо сохранить в архив Inkdeck <code>.json</code> с сохранением связей и цветов.</p>
+      <p>Именно на это не рассчитаны Apple Books и обычные просмотрщики: заметка привязана к фрагменту текста, а не к номеру страницы. Она переживает изменение размера шрифта и ширины окна и легко выгружается из приложения в обычный текст.</p>
+
+      <h2 id="limits">Что не поддерживается</h2>
+      <ul>
+        <li><strong>DRM.</strong> Inkdeck не снимает и не обходит DRM. Книги, привязанные к Apple, Kindle или другому магазину, требуют их родных приложений.</li>
+        <li><strong>Фиксированная вёрстка.</strong> Комиксы, иллюстрированные детские книги и другие fixed-layout EPUB могут отображаться некорректно. Приложение рассчитано на перетекаемый текст.</li>
+        <li><strong>OCR.</strong> Отсканированные PDF без текстового слоя нельзя выделить. Inkdeck не выполняет распознавание текста.</li>
+        <li><strong>Синхронизация.</strong> Облачного аккаунта нет. Заметки лежат в <code>~/Library/Application Support/Inkdeck/</code>; для переноса на другой Mac используйте JSON-архив.</li>
+      </ul>
+
+      <h2 id="compare">Быстрое сравнение</h2>
+      <table>
+        <thead>
+          <tr><th>Приложение</th><th>Для чего лучше</th><th>Заметки и выделения</th><th>Локальные файлы</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Apple Books</td><td>Покупки Apple, синхронизация iCloud</td><td>Базовые; привязаны к библиотеке Apple</td><td>Импортирует, но библиотека скрыта внутри Books</td></tr>
+          <tr><td>Calibre</td><td>Конвертация и огромные библиотеки</td><td>Аннотации в просмотрщике; фокус на каталоге</td><td>Да, со своей папкой библиотеки</td></tr>
+          <tr><td>Inkdeck</td><td>Чтение с заметками на Mac</td><td>5 цветов, заметки, экспорт в Markdown</td><td>Да, плюс работа с обычной папкой</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="faq">Частые вопросы</h2>
+      <h3>Можно ли открыть EPUB в «Просмотре» (Preview)?</h3>
+      <p>Нет. Preview работает с PDF и изображениями, но не с EPUB. Двойной клик по EPUB на Mac обычно открывает Apple Books или читалку, выбранную по умолчанию.</p>
+
+      <h3>Поддерживает ли Inkdeck EPUB с DRM?</h3>
+      <p>Нет. Открываются только файлы без DRM. Книги с защитой Apple Books или Kindle нужно читать в приложении магазина.</p>
+
+      <h3>Можно ли читать EPUB и PDF в одном приложении?</h3>
+      <p>Да. Inkdeck открывает EPUB, PDF, FB2 и DOCX в одной библиотеке. Страницы PDF рендерятся через PDFKit, а EPUB, FB2 и DOCX — в отдельной области чтения.</p>
+
+      <h3>Где хранятся мои заметки?</h3>
+      <p>В <code>~/Library/Application Support/Inkdeck/</code>. Ничего никуда не отправляется. Вы можете экспортировать заметки в Markdown или TXT для Obsidian и других редакторов, либо в JSON-архив для резервной копии.</p>
+
+      <h3>Работает ли на Mac с Intel?</h3>
+      <p>Да. Сборка универсальная (Universal 2) и требует macOS 14 или новее на Apple Silicon или Intel.</p>
+
+      <div class="guide-cta">
+        <p><strong>Попробуйте на одной книге.</strong> Inkdeck бесплатен и открыт под лицензией MIT. 30-секундное демо показывает полку, выделение и заметку.</p>
+        <a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/latest">Скачать Inkdeck</a>
+      </div>
+
+      <section class="guide-related">
+        <h2>ЧИТАЙТЕ ДАЛЬШЕ</h2>
+        <div class="guide-cards">
+          <a class="guide-card" href="pdf-reader-for-mac.html">
+            <span>ГАЙД</span>
+            <strong>Читалка PDF для Mac с заметками</strong>
+            <p>Preview, Acrobat или читалка с фокусом на заметках.</p>
+          </a>
+          <a class="guide-card" href="fb2-reader-for-mac.html">
+            <span>ГАЙД</span>
+            <strong>Как открыть FB2 на Mac</strong>
+            <p>Читать напрямую или конвертировать в EPUB.</p>
+          </a>
+          <a class="guide-card" href="../">
+            <span>ОБЗОР</span>
+            <strong>Что умеет Inkdeck</strong>
+            <p>Полка, читалка и панель заметок.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <a href="../">Inkdeck</a>
+      <a href="./">Гайды</a>
+      <a href="https://github.com/kwinkich/inkdeck">GitHub</a>
+      <a href="../privacy.html">Приватность</a>
+    </footer>
+  </div>
+  <script src="../../analytics.js" defer></script>
+  <script src="../../snow.js"></script>
+</body>
+</html>
