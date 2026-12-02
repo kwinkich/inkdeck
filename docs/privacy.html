@@ -22,14 +22,20 @@
         <a href="en/privacy.html" lang="en">EN</a>
       </div>
     </header>
-    <h1>Куда уходят данные</h1>
-    <p class="lede">Никуда. Книги и заметки лежат в <code>~/Library/Application Support/Inkdeck/</code>. Сами файлы книг остаются там, куда ты их положил.</p>
+    <h1>Приватность</h1>
+    <p class="lede">Приложение Inkdeck не собирает аналитику. Книги и заметки лежат в <code>~/Library/Application Support/Inkdeck/</code>. Сами файлы книг остаются там, куда ты их положил.</p>
     <section class="note">
       <h2>Сеть</h2>
       <p>За книгами в интернет читалка не ходит. Браузер открывается, только если нажать «Сайт», «Релизы» или «Сообщить о проблеме».</p>
     </section>
+    <section class="note" id="website-analytics">
+      <h2>Аналитика сайта</h2>
+      <p>Если ты разрешишь аналитику, сайт отправит в Google Analytics данные о посещениях и источниках переходов, кликах по установщику и запусках демо. Google Analytics использует cookies для статистики. <a href="https://policies.google.com/technologies/partner-sites?hl=ru">Как Google использует эти данные</a>. Сайт запоминает твой выбор в браузере. Его можно изменить здесь в любой момент.</p>
+      <button class="btn" type="button" data-analytics-settings>Настройки аналитики</button>
+    </section>
     <footer class="foot"><a href="./?lang=ru">На главную</a></footer>
   </div>
+  <script src="analytics.js" defer></script>
   <script src="snow.js"></script>
 </body>
 </html>
