@@ -115,22 +115,6 @@ h1 {
   white-space: pre;
 }
 
-.formats {
-  display: flex;
-  border: 1px solid var(--rule);
-  margin-bottom: 48px;
-}
-.formats span {
-  flex: 1;
-  text-align: center;
-  padding: 16px 8px;
-  letter-spacing: 0.22em;
-  font-size: 12px;
-  font-weight: 600;
-  border-right: 1px solid var(--rule);
-}
-.formats span:last-child { border-right: none; }
-
 .note {
   border: 1px solid var(--rule);
   padding: 18px 18px 16px;
@@ -165,10 +149,6 @@ h1 {
 
 @media (max-width: 800px) {
   .desk, .cols { grid-template-columns: 1fr; }
-  .formats { flex-wrap: wrap; }
-  .formats span { flex: 1 1 45%; border-bottom: 1px solid var(--rule); }
-  .formats span:nth-child(2n) { border-right: none; }
-  .formats span:nth-last-child(-n+2) { border-bottom: none; }
   .top { grid-template-columns: 1fr; }
   .lang, .nav { margin-left: 0; }
 }
