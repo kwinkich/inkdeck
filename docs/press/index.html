@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Пресскит — Inkdeck</title>
-  <meta name="description" content="Материалы для прессы: описание Inkdeck, факты, скриншоты, логотип, ссылки и SHA-256.">
+  <title>Inkdeck — пресскит</title>
+  <meta name="description" content="Пресскит Inkdeck: скриншоты читалки для Mac, иконка, готовое описание и сведения о релизе.">
   <link rel="canonical" href="https://kwinkich.github.io/inkdeck/press/">
+  <link rel="alternate" hreflang="en" href="https://kwinkich.github.io/inkdeck/en/press/">
+  <link rel="alternate" hreflang="ru" href="https://kwinkich.github.io/inkdeck/press/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Inkdeck">
-  <meta property="og:title" content="Пресскит — Inkdeck">
-  <meta property="og:description" content="Описание, факты, скриншоты, логотип и ссылки для публикаций об Inkdeck.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Inkdeck — пресскит">
+  <meta property="og:description" content="Скриншоты читалки для Mac, иконка, готовое описание и сведения о релизе.">
   <meta property="og:url" content="https://kwinkich.github.io/inkdeck/press/">
   <meta property="og:image" content="https://kwinkich.github.io/inkdeck/assets/og-ru.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,110 +22,88 @@
 <body>
   <div class="page press">
     <header class="top">
-      <div class="mark">INKDECK</div>
-      <nav class="nav">
+      <a class="mark" href="../">INKDECK</a>
+      <nav class="nav" aria-label="Сайт">
         <a href="../">Главная</a>
         <a href="../install.html">Установка</a>
         <a href="./" aria-current="page">Пресскит</a>
-        <a href="https://github.com/kwinkich/inkdeck">GitHub</a>
       </nav>
       <div class="lang">
         <a href="./" aria-current="page">RU</a>
-        <a href="../en/press/">EN</a>
+        <a href="../en/press/" lang="en" hreflang="en">EN</a>
       </div>
     </header>
 
-    <h1>Пресскит</h1>
-    <p class="lede">Всё, что нужно для публикации об Inkdeck: описание, факты, скриншоты, логотип и ссылки. Материалы можно использовать без согласования.</p>
+    <main>
+      <section class="press-hero" aria-labelledby="press-title">
+        <div>
+          <h1 id="press-title"><span>Пресскит</span>Читалка для Mac с полями для заметок</h1>
+          <p>Выделяйте текст, записывайте мысли на полях и возвращайтесь к нужному фрагменту по клику на заметку.</p>
+          <div class="actions">
+            <a class="btn strong" href="#media">Материалы для скачивания</a>
+            <a class="btn" href="#about">Текст для публикации</a>
+          </div>
+        </div>
+        <figure class="press-feature">
+          <a href="../assets/screenshot-reader.png"><img src="../assets/screenshot-reader.png" alt="Открытая книга: слева текст с выделениями, справа цитаты и заметки читателя" width="1680" height="1020"></a>
+          <figcaption>
+            <span>Чтение с заметками <small>PNG · 1680×1020</small></span>
+            <a href="../assets/screenshot-reader.png" download>Скачать скриншот</a>
+          </figcaption>
+        </figure>
+      </section>
 
-    <h2>Коротко</h2>
-    <p><strong>Inkdeck — бесплатная читалка книг для Mac с полями для заметок.</strong> Открывает PDF, EPUB, DOCX и FB2, хранит книги и заметки локально, без регистрации, облака и подписки.</p>
+      <section class="press-section" id="media">
+        <h2>Материалы для скачивания</h2>
+        <p>Материалы можно использовать в публикациях об Inkdeck. На скриншотах — демо-библиотека и русский интерфейс версии 1.0.0.</p>
+        <div class="press-assets">
+          <article class="press-asset">
+            <img src="../assets/screenshot-shelf.png" alt="Полка с шестью демо-книгами" width="1680" height="1020" loading="lazy">
+            <div>
+              <h3>Книжная полка</h3>
+              <small>PNG · 1680×1020</small>
+              <a href="../assets/screenshot-shelf.png" download>Скачать скриншот полки</a>
+            </div>
+          </article>
+          <article class="press-asset">
+            <img src="../assets/icon.png" alt="" width="1024" height="1024" loading="lazy">
+            <div>
+              <h3>Иконка Inkdeck</h3>
+              <small>PNG · 1024×1024</small>
+              <a href="../assets/icon.png" download>Скачать иконку</a>
+            </div>
+          </article>
+        </div>
+        <p class="press-media-links"><a href="../assets/screenshot-reader.png" download>Скриншот читалки</a> <a href="../assets/og-ru.png" download>Карточка для соцсетей · 1200×630</a> <a href="../downloads/inkdeck-demo-library.zip" download>Демо-библиотека · ZIP</a></p>
+      </section>
 
-    <h2>Развёрнуто</h2>
-    <p>Inkdeck — нативное приложение для macOS для тех, кто читает на компьютере: студентов, исследователей, IT- и офисных сотрудников, читателей нон-фикшна. Книги лежат на одной полке; рядом с текстом открываются поля для выделений, цитат и заметок. По клику на заметку читатель возвращается к нужному месту.</p>
-    <p>Приложение не требует аккаунта и не отправляет книги в облако. PDF читается через PDFKit, EPUB, DOCX и FB2 — в отдельно оформленной области на WebKit. Интерфейс чёрно-белый, моноширинный, с ASCII-обложками для книг без изображения. Код открыт под лицензией MIT.</p>
+      <div class="press-details">
+        <section class="press-section" id="about">
+          <h2>Текст для публикации</h2>
+          <p class="press-description">Inkdeck — бесплатная читалка для Mac с полями для заметок. Открывает EPUB, FB2, PDF и DOCX. Книги и заметки хранятся на компьютере, без аккаунта и подписки.</p>
+          <p>Inkdeck собирает книги и документы на одной полке, запоминает место чтения и позволяет искать по тексту. Выделения, цитаты и заметки видны рядом со страницей. Клик по заметке возвращает к фрагменту; заметки можно экспортировать в Markdown.</p>
+        </section>
 
-    <h2>Факты</h2>
-    <table class="facts">
-      <tr><th>Название</th><td>Inkdeck</td></tr>
-      <tr><th>Версия</th><td>1.0.0 (build 16)</td></tr>
-      <tr><th>Дата</th><td>декабрь 2026</td></tr>
-      <tr><th>Платформа</th><td>macOS 14+, Apple Silicon и Intel (Universal 2)</td></tr>
-      <tr><th>Форматы</th><td>PDF, EPUB, DOCX, FB2</td></tr>
-      <tr><th>Размер</th><td>2,4 МБ (.pkg)</td></tr>
-      <tr><th>Цена</th><td>бесплатно, без подписки</td></tr>
-      <tr><th>Лицензия</th><td>MIT</td></tr>
-      <tr><th>Язык интерфейса</th><td>русский; английские сайт и README</td></tr>
-      <tr><th>Распространение</th><td>GitHub Releases, не App Store</td></tr>
-      <tr><th>Подпись</th><td>ad hoc, без Developer ID и нотаризации Apple</td></tr>
-      <tr><th>Автор</th><td>kwinkich</td></tr>
-    </table>
-
-    <h2>Что умеет</h2>
-    <ul>
-      <li>Держит книги на полке: обложка, автор, год, прогресс, число страниц и заметок</li>
-      <li>Оставляет цветные выделения, цитаты и заметки в тексте</li>
-      <li>Возвращает к фрагменту по клику на заметку</li>
-      <li>Ищет по книге и по всей полке</li>
-      <li>Собирает коллекции и закладки</li>
-      <li>Продолжает чтение с последнего места</li>
-      <li>Импортирует и экспортирует заметки в Markdown</li>
-      <li>Работает локально: без аккаунта, облака и телеметрии</li>
-    </ul>
-
-    <h2>Скриншоты</h2>
-    <div class="shots">
-      <figure>
-        <a href="../assets/screenshot-shelf.png"><img src="../assets/screenshot-shelf.png" alt="Полка Inkdeck с шестью книгами" width="1680" height="1020"></a>
-        <figcaption>Полка: обложки, автор, прогресс и число заметок. <a href="../assets/screenshot-shelf.png">PNG 1680×1020</a></figcaption>
-      </figure>
-      <figure>
-        <a href="../assets/screenshot-reader.png"><img src="../assets/screenshot-reader.png" alt="Читатель Inkdeck с полями книги и заметками" width="1680" height="1020"></a>
-        <figcaption>Читатель и поля книги: выделения, цитаты, заметки. <a href="../assets/screenshot-reader.png">PNG 1680×1020</a></figcaption>
-      </figure>
-    </div>
-
-    <h2>Логотип</h2>
-    <div class="logo-row">
-      <img src="../assets/icon.png" alt="Иконка Inkdeck" width="1024" height="1024">
-      <div>
-        <p>Иконка приложения, 1024×1024 PNG. <a href="../assets/icon.png">Скачать</a></p>
-        <p>Не искажайте пропорции и не меняйте цвета. На тёмном фоне используйте иконку без обводки.</p>
+        <section class="press-release" aria-labelledby="release-title">
+          <h2 id="release-title">Релиз 1.0.0</h2>
+          <dl>
+            <div><dt>Платформа</dt><dd>macOS 14+, Apple Silicon и Intel</dd></div>
+            <div><dt>Интерфейс</dt><dd>Русский</dd></div>
+            <div><dt>Лицензия</dt><dd>MIT</dd></div>
+            <div><dt>Автор</dt><dd><a href="https://github.com/kwinkich">@kwinkich</a></dd></div>
+          </dl>
+          <p><a href="https://github.com/kwinkich/inkdeck/releases/tag/v1.0.0">Релиз на GitHub</a> · <a href="../install.html">Инструкция по установке</a></p>
+          <p>Пакет .pkg не подписан и не нотарифицирован Apple. SHA-256 указан в релизе.</p>
+        </section>
       </div>
-    </div>
-
-    <h2>Ссылки</h2>
-    <ul>
-      <li>Сайт: <a href="https://kwinkich.github.io/inkdeck/">kwinkich.github.io/inkdeck</a></li>
-      <li>Код: <a href="https://github.com/kwinkich/inkdeck">github.com/kwinkich/inkdeck</a></li>
-      <li>Релиз: <a href="https://github.com/kwinkich/inkdeck/releases/tag/v1.0.0">Inkdeck 1.0.0</a></li>
-      <li>Установка: <a href="../install.html">как открыть неподписанную сборку</a></li>
-      <li>Демо-книги: <a href="../downloads/inkdeck-demo-library.zip">inkdeck-demo-library.zip</a></li>
-    </ul>
-
-    <h2>Контрольная сумма</h2>
-    <p>SHA-256 для <code>Inkdeck-1.0.0-universal.pkg</code>:</p>
-    <p><code>42464704e1de7d56298fdc4f69560107aa004db64ad185208e4d2f67a62d4b4f</code></p>
-
-    <h2>Честные ограничения</h2>
-    <ul>
-      <li>Сборка не подписана Developer ID: macOS покажет предупреждение. Это ожидаемо, инструкция есть на странице установки.</li>
-      <li>Только macOS 14+; версии для Windows, Linux и мобильных нет.</li>
-      <li>Нет облачной синхронизации и аккаунтов: книги и заметки остаются на компьютере.</li>
-      <li>Английская локализация интерфейса пока не сделана — на английском доступны сайт и README.</li>
-    </ul>
-
-    <h2>Контакты</h2>
-    <p>Вопросы и запросы: <a href="https://github.com/kwinkich/inkdeck/issues">GitHub Issues</a>. Автор: <a href="https://github.com/kwinkich">@kwinkich</a>.</p>
+    </main>
 
     <footer class="foot">
-      <span>kwinkich, 2026</span>
-      <a href="../">Главная</a>
-      <a href="../install.html">Установка</a>
-      <a href="../privacy.html">Приватность</a>
-      <a href="https://github.com/kwinkich/inkdeck">Код</a>
+      <span>Inkdeck / kwinkich</span>
+      <a href="../">Сайт</a>
+      <a href="https://github.com/kwinkich/inkdeck">Исходный код</a>
+      <a href="https://github.com/kwinkich/inkdeck/issues">Вопросы об Inkdeck</a>
     </footer>
   </div>
-  <script src="../snow.js"></script>
 </body>
 </html>
