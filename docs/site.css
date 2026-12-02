@@ -63,7 +63,7 @@ h1 {
   line-height: 1.15;
   letter-spacing: -0.03em;
   margin: 0 0 16px;
-  max-width: 22ch;
+  max-width: 28ch;
 }
 
 .lede { color: var(--muted); max-width: 46ch; margin: 0 0 28px; }
@@ -115,21 +115,21 @@ h1 {
   white-space: pre;
 }
 
-.drawer {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--rule);
+.formats {
+  display: flex;
   border: 1px solid var(--rule);
   margin-bottom: 48px;
 }
-.card {
-  background: var(--ink);
-  padding: 16px 14px 18px;
+.formats span {
+  flex: 1;
+  text-align: center;
+  padding: 16px 8px;
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  font-weight: 600;
+  border-right: 1px solid var(--rule);
 }
-.card .call { color: var(--muted); font-size: 11px; letter-spacing: 0.16em; margin-bottom: 18px; }
-.card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
-.card p { margin: 0; color: var(--muted); font-size: 12px; }
+.formats span:last-child { border-right: none; }
 
 .note {
   border: 1px solid var(--rule);
@@ -164,7 +164,11 @@ h1 {
 .foot a { color: var(--muted); }
 
 @media (max-width: 800px) {
-  .desk, .cols, .drawer { grid-template-columns: 1fr; }
+  .desk, .cols { grid-template-columns: 1fr; }
+  .formats { flex-wrap: wrap; }
+  .formats span { flex: 1 1 45%; border-bottom: 1px solid var(--rule); }
+  .formats span:nth-child(2n) { border-right: none; }
+  .formats span:nth-last-child(-n+2) { border-bottom: none; }
   .top { grid-template-columns: 1fr; }
   .lang, .nav { margin-left: 0; }
 }
