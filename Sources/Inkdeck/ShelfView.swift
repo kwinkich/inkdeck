@@ -34,6 +34,7 @@ struct DeckButton: ButtonStyle {
 struct ShelfView: View {
     @ObservedObject var library: LibraryStore
     var showSearch: (() -> Void)? = nil
+    var showShortcuts: (() -> Void)? = nil
     var lastBook: UUID? = nil
     var open: (UUID) -> Void
     @State private var search = ""
@@ -136,10 +137,9 @@ struct ShelfView: View {
             if reduced { revealedCollection = nil }
         }
         .background {
-            ReadingKeys(inFocusMode: false, blocked: editing != nil || editingCollection != nil ||
-                            deletingCollection != nil || library.message != nil || lastOpened == nil,
-                        onShelf: true) { _ in
-                if let lastOpened { open(lastOpened.id) }
+            ReadingKeys(scope: .shelf, blocked: editing != nil || editingCollection != nil ||
+                            deletingCollection != nil || library.message != nil) { action in
+                if action == .focusShelf { searchFocused = true }
             }
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -350,6 +350,13 @@ struct ShelfView: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(DeckColor.type)
                     .help(L10n.text("Поиск по книгам, заметкам и цитатам"))
+            }
+            if let showShortcuts {
+                Button(action: showShortcuts) { Text("[ ⌨ ]") }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(DeckColor.type)
+                    .help(L10n.text("Горячие клавиши"))
+                    .accessibilityLabel(L10n.text("Горячие клавиши"))
             }
             SettingsLink { Text(L10n.text("[ Настройки ]")).foregroundStyle(DeckColor.type) }
                 .buttonStyle(.plain)

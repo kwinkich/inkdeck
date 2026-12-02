@@ -17,4 +17,6 @@ open dist/Inkdeck.app
 
 Library lives in `~/Library/Application Support/Inkdeck/`. Notes stay on the machine.
 
+Keyboard shortcuts use physical keys, so they work in both Russian and English layouts. Press `⇧⌘/`, choose **Help → Keyboard shortcuts**, or click `⌨` on the shelf or in the reader to see the full list.
+
 Not in 1.0: OCR, DRM, Windows, Linux, App Store signing.

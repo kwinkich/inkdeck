@@ -62,10 +62,12 @@ final class AppCommands: ObservableObject {
     @Published private(set) var searchToken = 0
     @Published private(set) var focusToken = 0
     @Published private(set) var resumeToken = 0
+    @Published private(set) var shortcutsToken = 0
 
     func search() { searchToken &+= 1 }
     func toggleFocus() { focusToken &+= 1 }
     func resume() { resumeToken &+= 1 }
+    func shortcuts() { shortcutsToken &+= 1 }
 }
 
 private struct InkdeckCommands: Commands {
@@ -105,6 +107,16 @@ private struct InkdeckCommands: Commands {
                 .keyboardShortcut("r", modifiers: [.command, .shift])
             Button(L10n.text("Только текст")) { commands.toggleFocus() }
         }
+        CommandGroup(replacing: .help) {
+            Button(L10n.text("Горячие клавиши")) { commands.shortcuts() }
+                .keyboardShortcut("/", modifiers: [.command, .shift])
+            Divider()
+            Button(L10n.text("Сайт и документация")) {
+                if let url = URL(string: "https://inkdeck.space/") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
+        }
     }
 }
 
@@ -136,12 +148,14 @@ private struct ContentView: View {
     @State private var requestedNote: NoteDestination?
     @State private var readingFocus = false
     @State private var showingSearch = false
+    @State private var showingShortcuts = false
 
     var body: some View {
         Group {
             if let book = library.books.first(where: { $0.id == openBook }) {
                 ReaderView(library: library, book: book, showsAmbient: backgroundStyle != .none && backgroundIntensity > 0,
-                           readingFocus: $readingFocus, requestedNote: requestedNote, searchIsOpen: showingSearch) {
+                           readingFocus: $readingFocus, requestedNote: requestedNote, searchIsOpen: showingSearch,
+                           showShortcuts: { showingShortcuts = true }) {
                     library.flush()
                     openBook = nil
                     requestedNote = nil
@@ -150,11 +164,17 @@ private struct ContentView: View {
                 .id(book.id)
             } else {
                 ShelfView(library: library, showSearch: { showingSearch = true },
+                          showShortcuts: { showingShortcuts = true },
                           lastBook: UUID(uuidString: lastOpenedBook), open: openDocument)
             }
         }
         .frame(minWidth: 780, minHeight: 500)
-        .background { AmbientBackground(style: readingFocus ? .none : backgroundStyle) }
+        .background {
+            AmbientBackground(style: readingFocus ? .none : backgroundStyle)
+            ReadingKeys(scope: .app, blocked: library.message != nil, perform: performApp)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
         .preferredColorScheme(.dark)
         .tint(DeckColor.type)
         .onChange(of: commands.searchToken) { _, _ in showingSearch = true }
@@ -166,6 +186,13 @@ private struct ContentView: View {
         }
         .onChange(of: commands.focusToken) { _, _ in
             if openBook != nil { readingFocus.toggle() }
+        }
+        .onChange(of: commands.shortcutsToken) { _, _ in
+            showingSearch = false
+            showingShortcuts = true
+        }
+        .sheet(isPresented: $showingShortcuts) {
+            ShortcutsView()
         }
         .sheet(isPresented: $showingSearch) {
             QuickSearchView(books: library.books, open: openResult)
@@ -180,6 +207,17 @@ private struct ContentView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(library.message ?? "")
+        }
+    }
+
+    private func performApp(_ action: ReadingKeys.Action) {
+        switch action {
+        case .search: showingSearch = true
+        case .addBooks: library.pickBooks()
+        case .scanFolder: library.refreshSource()
+        case .resume: commands.resume()
+        case .shortcuts: showingShortcuts = true
+        default: break
         }
     }
 
