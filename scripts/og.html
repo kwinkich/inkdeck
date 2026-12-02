@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #0b0b0b;
+    color: #f2f2f2;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    padding: 56px 64px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid #424242; padding-bottom: 14px;
+    font-size: 15px; letter-spacing: .28em; font-weight: 700;
+  }
+  .top span:last-child { letter-spacing: .12em; font-weight: 400; color: #adadad; }
+  .mid { display: grid; grid-template-columns: 1fr 330px; gap: 48px; align-items: center; }
+  h1 { font-size: 62px; line-height: 1.08; letter-spacing: -.035em; font-weight: 600; max-width: 14ch; }
+  .lede { margin-top: 22px; font-size: 21px; color: #adadad; line-height: 1.4; }
+  .lede b { color: #f2f2f2; font-weight: 600; }
+  .ticket {
+    background: #f0f0f0; color: #0b0b0b; padding: 24px 22px 20px;
+    height: 300px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .ticket .row { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .14em; }
+  .ticket h2 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+  .ticket p { font-size: 14px; margin-top: 6px; }
+  .ghost { font-size: 10px; line-height: 1.15; white-space: pre; color: #0b0b0b; }
+  .bot {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid #424242; padding-top: 16px;
+    font-size: 15px; color: #adadad;
+  }
+  .bot b { color: #f2f2f2; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="top"><span>INKDECK</span><span id="ver">1.0.0 · macOS 14+</span></div>
+  <div class="mid">
+    <div>
+      <h1 id="title">Читалка книг для Mac</h1>
+      <p class="lede" id="lede"><b>EPUB · FB2 · PDF · DOCX.</b><br>Заметки в тексте. Локально, без регистрации.</p>
+    </div>
+    <div class="ticket">
+      <div class="row"><span>КАТАЛОГ</span><span>01</span></div>
+      <div>
+        <h2>Inkdeck</h2>
+        <p id="ticket-sub">Читалка книг для Mac</p>
+      </div>
+      <div class="ghost">   .-.
+  (o o)
+  | O \
+   \   \
+    `~~~'</div>
+    </div>
+  </div>
+  <div class="bot"><span><b>kwinkich.github.io/inkdeck</b></span><span id="bot">Бесплатно · Без подписки · MIT</span></div>
+  <script>
+    const en = location.search.includes("lang=en");
+    if (en) {
+      document.documentElement.lang = "en";
+      document.getElementById("title").textContent = "A book reader for Mac";
+      document.getElementById("lede").innerHTML = "<b>EPUB · FB2 · PDF · DOCX.</b><br>Notes in the text. Local, no account.";
+      document.getElementById("ticket-sub").textContent = "A book reader for Mac";
+      document.getElementById("bot").textContent = "Free · No subscription · MIT";
+      document.querySelector(".top span:last-child").textContent = "1.0.0 · macOS 14+";
+    }
+  </script>
+</body>
+</html>
