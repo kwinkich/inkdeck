@@ -14,8 +14,8 @@ enum BoundedCommand {
 
         var errorDescription: String? {
             switch self {
-            case .timedOut: return "Команда заняла слишком много времени."
-            case .outputTooLarge: return "Команда вернула слишком много данных."
+            case .timedOut: return L10n.text("Команда заняла слишком много времени.")
+            case .outputTooLarge: return L10n.text("Команда вернула слишком много данных.")
             }
         }
     }

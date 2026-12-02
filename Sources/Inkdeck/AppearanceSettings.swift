@@ -8,7 +8,7 @@ struct AppearanceSettings: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("[ Оформление ]")
+            Text(L10n.text("[ Оформление ]"))
                 .font(.system(size: 22, weight: .bold, design: .monospaced))
                 .accessibilityAddTraits(.isHeader)
 
@@ -23,12 +23,12 @@ struct AppearanceSettings: View {
                 .overlay(Rectangle().strokeBorder(DeckColor.rule))
                 .frame(height: 120)
 
-            Picker("Фон", selection: $style) {
+            Picker(L10n.text("Фон"), selection: $style) {
                 ForEach(BackgroundStyle.allCases) { background in Text(background.title).tag(background) }
             }
             .pickerStyle(.menu)
             HStack(spacing: 10) {
-                Slider(value: $intensity, in: 0...1, step: 0.05) { Text("Тише") }
+                Slider(value: $intensity, in: 0...1, step: 0.05) { Text(L10n.text("Тише")) }
                     .accessibilityValue(intensity.formatted(.percent.precision(.fractionLength(0))))
                 Text(intensity, format: .percent.precision(.fractionLength(0)))
                     .font(.system(size: 11, design: .monospaced))
@@ -37,19 +37,19 @@ struct AppearanceSettings: View {
                     .accessibilityHidden(true)
             }
             .disabled(style == .none)
-            .help("При низкой интенсивности фон виден в основном по краям.")
-            Picker("Частота", selection: $rate) {
+            .help(L10n.text("При низкой интенсивности фон виден в основном по краям."))
+            Picker(L10n.text("Частота"), selection: $rate) {
                 ForEach(BackgroundRate.allCases) { fps in Text("\(fps.rawValue) FPS").tag(fps) }
             }
             .pickerStyle(.segmented)
             .disabled(style == .none)
 
-            Text("Это верхний предел. Фактическая частота зависит от экрана и macOS.")
+            Text(L10n.text("Это верхний предел. Фактическая частота зависит от экрана и macOS."))
                 .font(.system(size: 11))
                 .foregroundStyle(DeckColor.muted)
 
             Divider()
-            Picker("Страница книги", selection: $paperTheme) {
+            Picker(L10n.text("Страница книги"), selection: $paperTheme) {
                 ForEach(PaperTheme.allCases) { theme in Text(theme.title).tag(theme) }
             }
             .pickerStyle(.segmented)

@@ -70,11 +70,11 @@ struct ShelfView: View {
     }
 
     private var noMatches: String {
-        if !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return "На полке нет книг по этому запросу." }
+        if !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return L10n.text("На полке нет книг по этому запросу.") }
         if let collection = selectedCollection, collection.books.isEmpty {
-            return "В коллекции пока нет книг. Выбери «Все книги», затем добавь книгу через правый клик."
+            return L10n.text("В коллекции пока нет книг. Выбери «Все книги», затем добавь книгу через правый клик.")
         }
-        return inProgressOnly ? "Нет книг в процессе чтения." : "В коллекции пока нет книг."
+        return inProgressOnly ? L10n.text("Нет книг в процессе чтения.") : L10n.text("В коллекции пока нет книг.")
     }
 
     var body: some View {
@@ -100,10 +100,10 @@ struct ShelfView: View {
                                          position: library.savedPosition(for: book))
                             }
                             .buttonStyle(.plain)
-                            .help("Читать «\(book.title)»")
+                            .help(L10n.text("Читать «%@»", String(describing: book.title)))
                             .contextMenu {
-                                 Button("Открыть") { open(book.id) }
-                                 Button("Изменить данные книги…") { editing = book }
+                                 Button(L10n.text("Открыть")) { open(book.id) }
+                                 Button(L10n.text("Изменить данные книги…")) { editing = book }
                                  membershipMenu(book)
                             }
                         }
@@ -165,32 +165,32 @@ struct ShelfView: View {
                 if edit.book == nil { collectionID = id.uuidString }
             }
         }
-        .confirmationDialog("Удалить коллекцию?", isPresented: Binding(
+        .confirmationDialog(L10n.text("Удалить коллекцию?"), isPresented: Binding(
             get: { deletingCollection != nil },
             set: { if !$0 { deletingCollection = nil } }
         ), titleVisibility: .visible, presenting: deletingCollection) { collection in
-            Button("Удалить коллекцию", role: .destructive) { library.deleteCollection(collection.id) }
-            Button("Отмена", role: .cancel) {}
+            Button(L10n.text("Удалить коллекцию"), role: .destructive) { library.deleteCollection(collection.id) }
+            Button(L10n.text("Отмена"), role: .cancel) {}
         } message: { collection in
-            Text("Коллекция «\(collection.name)» исчезнет. Книги останутся на полке.")
+            Text(L10n.text("Коллекция «%@» исчезнет. Книги останутся на полке.", String(describing: collection.name)))
         }
     }
 
     private var readingShelf: some View {
         HStack(spacing: 10) {
             if let last = lastOpened {
-                Button("Продолжить чтение") { open(last.id) }
+                Button(L10n.text("Продолжить чтение")) { open(last.id) }
                     .buttonStyle(DeckButton())
-                    .help("Продолжить «\(last.title)» (⌘⇧R)")
+                    .help(L10n.text("Продолжить «%@» (⌘⇧R)", String(describing: last.title)))
                 Text(last.title).lineLimit(1).foregroundStyle(DeckColor.muted)
             }
             Spacer(minLength: 10)
             collectionMenu
             if !library.books.isEmpty {
-                Button("В процессе") { inProgressOnly.toggle() }
+                Button(L10n.text("В процессе")) { inProgressOnly.toggle() }
                     .buttonStyle(DeckButton(strong: inProgressOnly))
                     .accessibilityAddTraits(inProgressOnly ? .isSelected : [])
-                    .help(inProgressOnly ? "Показать все книги" : "Показать начатые книги")
+                    .help(inProgressOnly ? L10n.text("Показать все книги") : L10n.text("Показать начатые книги"))
             }
         }
         .font(.system(size: 12, design: .monospaced))
@@ -202,18 +202,18 @@ struct ShelfView: View {
     private var collectionMenu: some View {
         let selected = selectedCollection
         return Menu {
-            Picker("Показать", selection: Binding(
+            Picker(L10n.text("Показать"), selection: Binding(
                 get: { selectedCollection?.id.uuidString ?? "" }, set: { collectionID = $0 }
             )) {
-                Text("Все книги").tag("")
+                Text(L10n.text("Все книги")).tag("")
                 ForEach(library.collections) { Text($0.name).tag($0.id.uuidString) }
             }
             .pickerStyle(.inline)
             Divider()
-            Button("Новая коллекция…") { editingCollection = CollectionEdit() }
+            Button(L10n.text("Новая коллекция…")) { editingCollection = CollectionEdit() }
             if let selected {
-                Button("Переименовать…") { editingCollection = CollectionEdit(collection: selected) }
-                Button("Удалить коллекцию…", role: .destructive) { deletingCollection = selected }
+                Button(L10n.text("Переименовать…")) { editingCollection = CollectionEdit(collection: selected) }
+                Button(L10n.text("Удалить коллекцию…"), role: .destructive) { deletingCollection = selected }
             }
         } label: {
             HStack(spacing: 5) {
@@ -221,19 +221,19 @@ struct ShelfView: View {
                     CollectionConstellation(id: selected.id, miniature: true)
                         .frame(width: 28, height: 15)
                 }
-                Text(selected.map { "[ Коллекции: \($0.name) ]" } ?? "[ Коллекции ]")
+                Text(selected.map { L10n.text("[ Коллекции: %@ ]", String(describing: $0.name)) } ?? L10n.text("[ Коллекции ]"))
                     .lineLimit(1)
                     .frame(maxWidth: 200)
             }
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
-        .accessibilityLabel("Коллекции")
-        .help(selected?.name ?? "Подборки на полке")
+        .accessibilityLabel(L10n.text("Коллекции"))
+        .help(selected?.name ?? L10n.text("Подборки на полке"))
     }
 
     private func membershipMenu(_ book: Book) -> some View {
-        Menu("Коллекции") {
+        Menu(L10n.text("Коллекции")) {
             ForEach(library.collections) { collection in
                 Toggle(collection.name, isOn: Binding(
                     get: { library.collections.first(where: { $0.id == collection.id })?.books.contains(book.id) == true },
@@ -241,7 +241,7 @@ struct ShelfView: View {
                 ))
             }
             if !library.collections.isEmpty { Divider() }
-            Button("Добавить в новую коллекцию…") { editingCollection = CollectionEdit(book: book.id) }
+            Button(L10n.text("Добавить в новую коллекцию…")) { editingCollection = CollectionEdit(book: book.id) }
         }
     }
 
@@ -253,7 +253,7 @@ struct ShelfView: View {
                     .tracking(-1.8)
                     .foregroundStyle(DeckColor.type)
                     .accessibilityAddTraits(.isHeader)
-                Text("Книжная полка")
+                Text(L10n.text("Книжная полка"))
                     .font(.system(size: 13, weight: .medium, design: .monospaced))
                     .foregroundStyle(DeckColor.muted)
             }
@@ -265,15 +265,15 @@ struct ShelfView: View {
                 }
                 .buttonStyle(.plain)
                 .keyboardShortcut("f")
-                .accessibilityLabel("Поиск по полке")
-                TextField("Название, автор, год", text: $search)
+                .accessibilityLabel(L10n.text("Поиск по полке"))
+                TextField(L10n.text("Название, автор, год"), text: $search)
                     .font(.system(size: 12, design: .monospaced))
                     .textFieldStyle(.plain)
                     .focused($searchFocused)
                 if !search.isEmpty {
                     Button { search = "" } label: { Text("x").font(.system(.body, design: .monospaced)) }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Очистить поиск")
+                        .accessibilityLabel(L10n.text("Очистить поиск"))
                 }
             }
             .padding(8)
@@ -281,11 +281,11 @@ struct ShelfView: View {
             .background(DeckColor.panel)
             .overlay(Rectangle().strokeBorder(searchFocused ? DeckColor.type : DeckColor.rule))
             Button { library.pickBooks() } label: {
-                Text("+ Добавить книги")
+                Text(L10n.text("+ Добавить книги"))
             }
             .buttonStyle(DeckButton(strong: true))
             .disabled(library.isImporting)
-            .help("Добавить книги (⌘O)")
+            .help(L10n.text("Добавить книги (⌘O)"))
             sourceMenu
         }
         .padding(.horizontal, 32)
@@ -294,18 +294,18 @@ struct ShelfView: View {
 
     private var sourceMenu: some View {
         Menu {
-            Button(library.sourcePath == nil ? "Выбрать папку…" : "Сменить папку…") { library.pickSource() }
+            Button(library.sourcePath == nil ? L10n.text("Выбрать папку…") : L10n.text("Сменить папку…")) { library.pickSource() }
             if library.sourcePath != nil {
-                Button("Проверить папку (⌘R)") { library.refreshSource() }
-                Button("Отключить папку") { library.setSource(nil) }
+                Button(L10n.text("Проверить папку (⌘R)")) { library.refreshSource() }
+                Button(L10n.text("Отключить папку")) { library.setSource(nil) }
             }
         } label: {
-            Text("[ Источник ]").font(.system(size: 12, weight: .semibold, design: .monospaced))
+            Text(L10n.text("[ Источник ]")).font(.system(size: 12, weight: .semibold, design: .monospaced))
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
-        .help(library.sourcePath ?? "Выбрать папку с книгами")
-        .accessibilityLabel("Источник книг")
+        .help(library.sourcePath ?? L10n.text("Выбрать папку с книгами"))
+        .accessibilityLabel(L10n.text("Источник книг"))
     }
 
     private var emptyShelf: some View {
@@ -319,9 +319,9 @@ struct ShelfView: View {
             .font(.system(size: 20, weight: .medium, design: .monospaced))
             .foregroundStyle(DeckColor.type)
             .accessibilityHidden(true)
-            Text("Первая книга на полку")
+            Text(L10n.text("Первая книга на полку"))
                 .font(.system(size: 21, weight: .semibold, design: .monospaced))
-            Text("Перетащи сюда PDF, EPUB, DOCX или FB2\nили выбери файлы через ⌘O.")
+            Text(L10n.text("Перетащи сюда PDF, EPUB, DOCX или FB2\nили выбери файлы через ⌘O."))
                 .foregroundStyle(DeckColor.muted)
                 .multilineTextAlignment(.center)
                 .lineSpacing(5)
@@ -333,27 +333,27 @@ struct ShelfView: View {
         HStack(spacing: 10) {
             if library.isImporting {
                 ProgressView().controlSize(.small)
-                Text("Добавляю книги…")
+                Text(L10n.text("Добавляю книги…"))
             } else {
-                Text(">     На полке: \(library.books.count)")
-                if matches.count != library.books.count { Text("Найдено: \(matches.count)") }
+                Text(L10n.text(">     На полке: %@", String(describing: library.books.count)))
+                if matches.count != library.books.count { Text(L10n.text("Найдено: %@", String(describing: matches.count))) }
             }
             Spacer()
             if let path = library.sourcePath {
-                Text("Папка: \(URL(fileURLWithPath: path).lastPathComponent)")
+                Text(L10n.text("Папка: %@", String(describing: URL(fileURLWithPath: path).lastPathComponent)))
                     .lineLimit(1)
                     .help(path)
             }
             Text("PDF / EPUB / DOCX / FB2")
             if let showSearch {
-                Button("[ Поиск ⌘K ]", action: showSearch)
+                Button(L10n.text("[ Поиск ⌘K ]"), action: showSearch)
                     .buttonStyle(.plain)
                     .foregroundStyle(DeckColor.type)
-                    .help("Поиск по книгам, заметкам и цитатам")
+                    .help(L10n.text("Поиск по книгам, заметкам и цитатам"))
             }
-            SettingsLink { Text("[ Настройки ]").foregroundStyle(DeckColor.type) }
+            SettingsLink { Text(L10n.text("[ Настройки ]")).foregroundStyle(DeckColor.type) }
                 .buttonStyle(.plain)
-                .help("Настройки Inkdeck (⌘,)")
+                .help(L10n.text("Настройки Inkdeck (⌘,)"))
         }
         .font(.system(size: 11, weight: .medium, design: .monospaced))
         .foregroundStyle(DeckColor.muted)
@@ -382,9 +382,9 @@ private struct BookTile: View {
     }
 
     private var pageCount: String {
-        if book.format == .pdf { return "\(book.units) стр." }
-        if let readingLength { return "≈\(readingLength.estimatedPages) стр." }
-        return "— стр."
+        if book.format == .pdf { return L10n.text("%@ стр.", String(describing: book.units)) }
+        if let readingLength { return L10n.text("≈%@ стр.", String(describing: readingLength.estimatedPages)) }
+        return L10n.text("— стр.")
     }
 
     var body: some View {
@@ -416,19 +416,19 @@ private struct BookTile: View {
                 .font(.system(size: 14, weight: .semibold))
                 .lineLimit(2)
                 .foregroundStyle(DeckColor.type)
-            Text(book.author.isEmpty ? "Автор не указан" : book.author)
+            Text(book.author.isEmpty ? L10n.text("Автор не указан") : book.author)
                 .font(.system(size: 12))
                 .foregroundStyle(DeckColor.muted)
                 .lineLimit(1)
             readingStatus
             let noteCount = book.notes.filter { !$0.isHighlightOnly }.count
             let markCount = book.notes.filter(\.isHighlightOnly).count
-            Text("\(book.year.isEmpty ? "-" : book.year) / Заметок: \(noteCount)")
+            Text(L10n.text("%@ / Заметок: %@", String(describing: book.year.isEmpty ? "-" : book.year), String(describing: noteCount)))
                 .font(.system(size: 10, design: .monospaced))
                 .foregroundStyle(DeckColor.muted)
                 .lineLimit(1)
             if markCount > 0 {
-                Text("Выделений: \(markCount)")
+                Text(L10n.text("Выделений: %@", String(describing: markCount)))
                     .font(.system(size: 10, design: .monospaced))
                     .foregroundStyle(DeckColor.muted)
             }
@@ -466,13 +466,13 @@ private struct BookTile: View {
                 Spacer(minLength: 4)
                 Text("\(percent)%")
                     .foregroundStyle(DeckColor.type)
-                    .accessibilityLabel("Прогресс чтения: \(percent)%")
+                    .accessibilityLabel(L10n.text("Прогресс чтения: %@%", String(describing: percent)))
             }
             .font(.system(size: 11, design: .monospaced))
             .foregroundStyle(DeckColor.muted)
             .lineLimit(1)
         }
-        .help(book.format == .pdf ? "Количество страниц PDF" : "Примерное число страниц по объёму текста")
+        .help(book.format == .pdf ? L10n.text("Количество страниц PDF") : L10n.text("Примерное число страниц по объёму текста"))
     }
 
     private var fallback: some View {
@@ -517,18 +517,18 @@ private struct CollectionEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(edit.collection == nil ? "Новая коллекция" : "Переименовать коллекцию").font(.headline)
-            TextField("Название коллекции", text: $name)
+            Text(edit.collection == nil ? L10n.text("Новая коллекция") : L10n.text("Переименовать коллекцию")).font(.headline)
+            TextField(L10n.text("Название коллекции"), text: $name)
                 .focused($focused)
                 .onSubmit(save)
             if duplicate {
-                Text("Коллекция с таким названием уже есть.").foregroundStyle(DeckColor.muted)
+                Text(L10n.text("Коллекция с таким названием уже есть.")).foregroundStyle(DeckColor.muted)
             }
             HStack {
                 Spacer()
-                Button("Отмена", role: .cancel) { dismiss() }
+                Button(L10n.text("Отмена"), role: .cancel) { dismiss() }
                     .keyboardShortcut(.cancelAction)
-                Button(edit.collection == nil ? "Создать" : "Сохранить", action: save)
+                Button(edit.collection == nil ? L10n.text("Создать") : L10n.text("Сохранить"), action: save)
                     .buttonStyle(.borderedProminent)
                     .disabled(trimmedName.isEmpty || duplicate)
             }
@@ -562,14 +562,14 @@ private struct BookDetails: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Данные книги").font(.headline)
-            TextField("Название", text: $title)
-            TextField("Автор", text: $author)
-            TextField("Год выпуска", text: $year)
+            Text(L10n.text("Данные книги")).font(.headline)
+            TextField(L10n.text("Название"), text: $title)
+            TextField(L10n.text("Автор"), text: $author)
+            TextField(L10n.text("Год выпуска"), text: $year)
             HStack {
                 Spacer()
-                Button("Отмена", role: .cancel) { dismiss() }
-                Button("Сохранить") {
+                Button(L10n.text("Отмена"), role: .cancel) { dismiss() }
+                Button(L10n.text("Сохранить")) {
                     save(trim(title), trim(author), trim(year))
                     dismiss()
                 }

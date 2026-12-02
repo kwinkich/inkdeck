@@ -56,26 +56,26 @@ final class LibraryStore: ObservableObject {
             var records = loaded.value ?? []
             for index in records.indices { records[index].repairReadingPositions() }
             books = records
-            if loaded.recovered { notices.append("Каталог восстановлен из предыдущей копии.") }
+            if loaded.recovered { notices.append(L10n.text("Каталог восстановлен из предыдущей копии.")) }
         } catch {
             writable = false
-            notices.append("Не удалось открыть библиотеку: \(error.localizedDescription)")
+            notices.append(L10n.text("Не удалось открыть библиотеку: %@", String(describing: error.localizedDescription)))
         }
         do {
             let loaded = try savedPositions.load()
             positions = loaded.value ?? [:]
-            if loaded.recovered { notices.append("Места чтения восстановлены из предыдущей копии.") }
+            if loaded.recovered { notices.append(L10n.text("Места чтения восстановлены из предыдущей копии.")) }
         } catch {
             positionsWritable = false
-            notices.append("Не удалось открыть места чтения: \(error.localizedDescription)")
+            notices.append(L10n.text("Не удалось открыть места чтения: %@", String(describing: error.localizedDescription)))
         }
         do {
             let loaded = try savedCollections.load()
             collections = loaded.value ?? []
-            if loaded.recovered { notices.append("Коллекции восстановлены из предыдущей копии.") }
+            if loaded.recovered { notices.append(L10n.text("Коллекции восстановлены из предыдущей копии.")) }
         } catch {
             collectionsWritable = false
-            notices.append("Не удалось открыть коллекции: \(error.localizedDescription)")
+            notices.append(L10n.text("Не удалось открыть коллекции: %@", String(describing: error.localizedDescription)))
         }
         if let data = try? Data(contentsOf: sourceIndex),
            let decoded = try? JSONDecoder().decode(BookFolder.self, from: data) {
@@ -91,7 +91,7 @@ final class LibraryStore: ObservableObject {
 
     func pickBooks() {
         let panel = NSOpenPanel()
-        panel.message = "Добавь PDF, EPUB, DOCX или FB2 на полку."
+        panel.message = L10n.text("Добавь PDF, EPUB, DOCX или FB2 на полку.")
         panel.allowedContentTypes = BookFormat.contentTypes
         panel.allowsMultipleSelection = true
         if panel.runModal() == .OK { importBooks(panel.urls) }
@@ -104,7 +104,7 @@ final class LibraryStore: ObservableObject {
 
     func pickSource() {
         let panel = NSOpenPanel()
-        panel.message = "Выбери папку с книгами. Inkdeck проверит также подпапки."
+        panel.message = L10n.text("Выбери папку с книгами. Inkdeck проверит также подпапки.")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         if let sourcePath { panel.directoryURL = URL(fileURLWithPath: sourcePath, isDirectory: true) }
@@ -118,7 +118,7 @@ final class LibraryStore: ObservableObject {
                 let path = url.resolvingSymlinksInPath().path
                 let libraryPath = root.resolvingSymlinksInPath().path
                 guard path != libraryPath, !path.hasPrefix(libraryPath + "/") else {
-                    throw InkdeckError.message("Выбери папку вне внутренней библиотеки Inkdeck.")
+                    throw InkdeckError.message(L10n.text("Выбери папку вне внутренней библиотеки Inkdeck."))
                 }
                 if path != source?.path {
                     try saveSource(BookFolder(url: url.resolvingSymlinksInPath()))
@@ -132,7 +132,7 @@ final class LibraryStore: ObservableObject {
                 sourcePath = nil
             }
         } catch {
-            message = "Не удалось сохранить папку-источник: \(error.localizedDescription)"
+            message = L10n.text("Не удалось сохранить папку-источник: %@", String(describing: error.localizedDescription))
         }
     }
 
@@ -179,7 +179,7 @@ final class LibraryStore: ObservableObject {
                 try saveSource(updated)
             }
             if reportErrors {
-                let inaccessible = scan.missingSubtrees > 0 ? ["Некоторые файлы или подпапки были недоступны."] : []
+                let inaccessible = scan.missingSubtrees > 0 ? [L10n.text("Некоторые файлы или подпапки были недоступны.")] : []
                 report(result.failures + inaccessible)
             }
         } catch {
@@ -220,7 +220,7 @@ final class LibraryStore: ObservableObject {
         } catch {
             for book in prepared { try? FileManager.default.removeItem(at: directory(for: book)) }
             stamps.removeAll()
-            failures.append("Не удалось сохранить импорт: \(error.localizedDescription)")
+            failures.append(L10n.text("Не удалось сохранить импорт: %@", String(describing: error.localizedDescription)))
         }
         return (stamps, failures)
     }
@@ -234,7 +234,7 @@ final class LibraryStore: ObservableObject {
     private func report(_ failures: [String]) {
         guard !failures.isEmpty else { return }
         var lines = Array(failures.prefix(5))
-        if failures.count > lines.count { lines.append("Ещё ошибок: \(failures.count - lines.count).") }
+        if failures.count > lines.count { lines.append(L10n.text("Ещё ошибок: %@.", String(describing: failures.count - lines.count))) }
         message = lines.joined(separator: "\n\n")
     }
 
@@ -262,7 +262,7 @@ final class LibraryStore: ObservableObject {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { return nil }
         guard !collectionNameExists(name, excluding: id) else {
-            message = "Коллекция «\(name)» уже есть."
+            message = L10n.text("Коллекция «%@» уже есть.", String(describing: name))
             return nil
         }
         var updated = collections
@@ -296,13 +296,13 @@ final class LibraryStore: ObservableObject {
     @discardableResult
     private func commitCollections(_ updated: [BookCollection]) -> Bool {
         do {
-            guard writable, collectionsWritable else { throw InkdeckError.message("Коллекции недоступны для записи.") }
+            guard writable, collectionsWritable else { throw InkdeckError.message(L10n.text("Коллекции недоступны для записи.")) }
             let sorted = updated.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
             try savedCollections.save(sorted)
             collections = sorted
             return true
         } catch {
-            message = "Не удалось сохранить коллекции: \(error.localizedDescription)"
+            message = L10n.text("Не удалось сохранить коллекции: %@", String(describing: error.localizedDescription))
             return false
         }
     }
@@ -337,7 +337,7 @@ final class LibraryStore: ObservableObject {
             try savedPositions.save(positions)
             positionsDirty = false
         } catch {
-            message = "Не удалось сохранить место чтения: \(error.localizedDescription)"
+            message = L10n.text("Не удалось сохранить место чтения: %@", String(describing: error.localizedDescription))
         }
     }
 
@@ -379,7 +379,7 @@ final class LibraryStore: ObservableObject {
 
     func importNotes(into book: Book, at position: ReadingPosition) {
         let panel = NSOpenPanel()
-        panel.message = "Открой архив Inkdeck (.json) или текстовую заметку (.md, .txt)."
+        panel.message = L10n.text("Открой архив Inkdeck (.json) или текстовую заметку (.md, .txt).")
         panel.allowedContentTypes = [.json, .plainText, UTType(filenameExtension: "md") ?? .text]
         panel.allowsMultipleSelection = true
         guard panel.runModal() == .OK else { return }
@@ -389,26 +389,26 @@ final class LibraryStore: ObservableObject {
     func importNotes(_ urls: [URL], into book: Book, at position: ReadingPosition) {
         do {
             guard position.isValid(in: book.units) else {
-                throw InkdeckError.message("Текущая позиция чтения некорректна.")
+                throw InkdeckError.message(L10n.text("Текущая позиция чтения некорректна."))
             }
             var imported: [ReaderNote] = []
             for url in urls {
                 let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
-                guard size <= 5_000_000 else { throw InkdeckError.message("Файл заметок больше 5 МБ.") }
+                guard size <= 5_000_000 else { throw InkdeckError.message(L10n.text("Файл заметок больше 5 МБ.")) }
                 let data = try Data(contentsOf: url)
                 if url.pathExtension.lowercased() == "json" {
                     let archive = try JSONDecoder().decode(NoteArchive.self, from: data)
-                    guard archive.version == 1 else { throw InkdeckError.message("Неизвестная версия архива заметок.") }
+                    guard archive.version == 1 else { throw InkdeckError.message(L10n.text("Неизвестная версия архива заметок.")) }
                     guard archive.fingerprint == book.fingerprint else {
-                        throw InkdeckError.message("Этот архив относится к другой версии книги: «\(archive.title)».")
+                        throw InkdeckError.message(L10n.text("Этот архив относится к другой версии книги: «%@».", String(describing: archive.title)))
                     }
                     guard archive.notes.allSatisfy({ $0.position.isValid(in: book.units) }) else {
-                        throw InkdeckError.message("В архиве заметок есть некорректная позиция чтения.")
+                        throw InkdeckError.message(L10n.text("В архиве заметок есть некорректная позиция чтения."))
                     }
                     imported += archive.notes
                 } else {
                     guard let text = String(data: data, encoding: .utf8) else {
-                        throw InkdeckError.message("Текстовая заметка должна быть в UTF‑8.")
+                        throw InkdeckError.message(L10n.text("Текстовая заметка должна быть в UTF‑8."))
                     }
                     if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                         imported.append(ReaderNote(quote: "", text: text, position: position))
@@ -420,7 +420,7 @@ final class LibraryStore: ObservableObject {
                 $0.notes += imported.filter { ids.insert($0.id).inserted }
             }
         } catch {
-            message = "Не удалось импортировать заметки: \(error.localizedDescription)"
+            message = L10n.text("Не удалось импортировать заметки: %@", String(describing: error.localizedDescription))
         }
     }
 
@@ -449,7 +449,7 @@ final class LibraryStore: ObservableObject {
             }
             try data.write(to: url, options: .atomic)
         } catch {
-            message = "Не удалось экспортировать заметки: \(error.localizedDescription)"
+            message = L10n.text("Не удалось экспортировать заметки: %@", String(describing: error.localizedDescription))
         }
     }
 
@@ -460,7 +460,7 @@ final class LibraryStore: ObservableObject {
         do {
             try commit(updated)
         } catch {
-            message = "Не удалось сохранить изменения: \(error.localizedDescription)"
+            message = L10n.text("Не удалось сохранить изменения: %@", String(describing: error.localizedDescription))
         }
     }
 
@@ -470,7 +470,7 @@ final class LibraryStore: ObservableObject {
     }
 
     private func write(_ books: [Book]) throws {
-        guard writable else { throw InkdeckError.message("Библиотека недоступна для записи.") }
+        guard writable else { throw InkdeckError.message(L10n.text("Библиотека недоступна для записи.")) }
         try catalogue.save(books)
     }
 }

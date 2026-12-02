@@ -10,13 +10,13 @@ enum BackgroundStyle: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .none: return "Без анимации"
-        case .snow: return "ASCII-снег"
-        case .stars: return "Звёзды"
-        case .galaxy: return "Галактика"
-        case .rain: return "Дождь по стеклу"
-        case .terrain: return "Топографическая карта"
-        case .fireflies: return "Светлячки"
+        case .none: return L10n.text("Без анимации")
+        case .snow: return L10n.text("ASCII-снег")
+        case .stars: return L10n.text("Звёзды")
+        case .galaxy: return L10n.text("Галактика")
+        case .rain: return L10n.text("Дождь по стеклу")
+        case .terrain: return L10n.text("Топографическая карта")
+        case .fireflies: return L10n.text("Светлячки")
         }
     }
 }

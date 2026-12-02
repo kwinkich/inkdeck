@@ -86,11 +86,11 @@ enum HighlightColor: String, Codable, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .yellow: return "Жёлтый"
-        case .green: return "Зелёный"
-        case .blue: return "Голубой"
-        case .pink: return "Розовый"
-        case .violet: return "Сиреневый"
+        case .yellow: return L10n.text("Жёлтый")
+        case .green: return L10n.text("Зелёный")
+        case .blue: return L10n.text("Голубой")
+        case .pink: return L10n.text("Розовый")
+        case .violet: return L10n.text("Сиреневый")
         }
     }
 
@@ -212,8 +212,8 @@ struct Book: Identifiable, Codable, Equatable {
 
     func label(for position: ReadingPosition) -> String {
         let unit = min(max(position.unit, 0), max(units - 1, 0))
-        guard format != .pdf else { return "стр. \(unit + 1)" }
-        return chapters.indices.contains(unit) ? chapters[unit].title : "Раздел \(unit + 1)"
+        guard format != .pdf else { return L10n.text("стр. %@", String(describing: unit + 1)) }
+        return chapters.indices.contains(unit) ? chapters[unit].title : L10n.text("Раздел %@", String(describing: unit + 1))
     }
 }
 

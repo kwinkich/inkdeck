@@ -9,8 +9,16 @@ struct ReaderDesk: View {
     @State private var kind: EntryKind = .all
     @State private var color: EntryColor = .all
 
-    enum EntryKind: String, CaseIterable {
-        case all = "Все", notes = "Заметки", quotes = "Цитаты"
+    enum EntryKind: CaseIterable {
+        case all, notes, quotes
+
+        var title: String {
+            switch self {
+            case .all: L10n.text("Все")
+            case .notes: L10n.text("Заметки")
+            case .quotes: L10n.text("Цитаты")
+            }
+        }
 
         func includes(_ note: ReaderNote) -> Bool {
             switch self {
@@ -26,8 +34,8 @@ struct ReaderDesk: View {
 
         var title: String {
             switch self {
-            case .all: "Все цвета"
-            case .uncolored: "Без цвета"
+            case .all: L10n.text("Все цвета")
+            case .uncolored: L10n.text("Без цвета")
             case .highlight(let color): color.name
             }
         }
@@ -46,7 +54,7 @@ struct ReaderDesk: View {
         VStack(spacing: 0) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("Стол читателя")
+                    Text(L10n.text("Стол читателя"))
                         .font(.system(size: 23, weight: .bold, design: .monospaced))
                         .accessibilityAddTraits(.isHeader)
                     Text(book.title)
@@ -54,7 +62,7 @@ struct ReaderDesk: View {
                         .lineLimit(1)
                 }
                 Spacer()
-                Button("Закрыть") { dismiss() }
+                Button(L10n.text("Закрыть")) { dismiss() }
                     .buttonStyle(DeckButton())
                     .keyboardShortcut(.cancelAction)
             }
@@ -62,12 +70,12 @@ struct ReaderDesk: View {
 
             HStack(spacing: 6) {
                 ForEach(EntryKind.allCases, id: \.self) { item in
-                    Button(item.rawValue) { kind = item }
+                    Button(item.title) { kind = item }
                         .buttonStyle(DeckButton(strong: kind == item))
                         .accessibilityAddTraits(kind == item ? .isSelected : [])
                 }
                 Spacer()
-                Picker("Цвет выделения", selection: $color) {
+                Picker(L10n.text("Цвет выделения"), selection: $color) {
                     Text(EntryColor.all.title).tag(EntryColor.all)
                     Text(EntryColor.uncolored.title).tag(EntryColor.uncolored)
                     ForEach(HighlightColor.allCases) { mark in
@@ -80,14 +88,14 @@ struct ReaderDesk: View {
                     .font(.system(size: 11, design: .monospaced))
                     .foregroundStyle(DeckColor.muted)
                     .padding(.leading, 7)
-                    .accessibilityLabel("Показано \(visible.count) из \(notes.count)")
+                    .accessibilityLabel(L10n.text("Показано %@ из %@", String(describing: visible.count), String(describing: notes.count)))
             }
             .padding(.horizontal, 22)
             .padding(.bottom, 12)
 
             Rectangle().fill(DeckColor.rule).frame(height: 1)
             if visible.isEmpty {
-                Text(notes.isEmpty ? "Здесь появятся твои цитаты и заметки." : "По этим фильтрам ничего нет.")
+                Text(notes.isEmpty ? L10n.text("Здесь появятся твои цитаты и заметки.") : L10n.text("По этим фильтрам ничего нет."))
                     .foregroundStyle(DeckColor.muted)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -143,6 +151,6 @@ struct ReaderDesk: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityHint(note.highlight.map { "Цвет: \($0.name). Перейти к фрагменту." } ?? "Перейти к фрагменту.")
+        .accessibilityHint(note.highlight.map { L10n.text("Цвет: %@. Перейти к фрагменту.", String(describing: $0.name)) } ?? L10n.text("Перейти к фрагменту."))
     }
 }

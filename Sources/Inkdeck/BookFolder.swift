@@ -51,10 +51,10 @@ struct BookFolder: Codable {
         let root = source.resolvingSymlinksInPath()
         let libraryPath = library.resolvingSymlinksInPath().path
         guard root.path != libraryPath, !root.path.hasPrefix(libraryPath + "/") else {
-            throw InkdeckError.message("Выбери папку вне внутренней библиотеки Inkdeck.")
+            throw InkdeckError.message(L10n.text("Выбери папку вне внутренней библиотеки Inkdeck."))
         }
         guard (try? root.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else {
-            throw InkdeckError.message("Папка «\(source.lastPathComponent)» недоступна. Подключи диск или выбери другую папку.")
+            throw InkdeckError.message(L10n.text("Папка «%@» недоступна. Подключи диск или выбери другую папку.", String(describing: source.lastPathComponent)))
         }
 
         let keys: Set<URLResourceKey> = [.isDirectoryKey, .isRegularFileKey, .isSymbolicLinkKey,
@@ -63,7 +63,7 @@ struct BookFolder: Codable {
         guard let items = FileManager.default.enumerator(at: root, includingPropertiesForKeys: Array(keys),
                                                           options: [.skipsHiddenFiles, .skipsPackageDescendants],
                                                           errorHandler: { _, _ in inaccessible += 1; return true }) else {
-            throw InkdeckError.message("Не удалось открыть папку «\(source.lastPathComponent)».")
+            throw InkdeckError.message(L10n.text("Не удалось открыть папку «%@».", String(describing: source.lastPathComponent)))
         }
 
         var current: [String: Stamp] = [:]

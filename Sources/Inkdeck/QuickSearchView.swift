@@ -16,7 +16,7 @@ struct QuickSearchView: View {
                 Text(">").foregroundStyle(DeckColor.muted).accessibilityHidden(true)
                 SearchInput(text: $query, move: move, submit: submit, cancel: { dismiss() })
                     .frame(height: 27)
-                    .accessibilityLabel("Поиск по книгам, заметкам и цитатам")
+                    .accessibilityLabel(L10n.text("Поиск по книгам, заметкам и цитатам"))
                 Text("⌘K").foregroundStyle(DeckColor.muted).accessibilityHidden(true)
             }
             .font(.system(size: 13, weight: .semibold, design: .monospaced))
@@ -25,8 +25,8 @@ struct QuickSearchView: View {
             Rectangle().fill(DeckColor.rule).frame(height: 1)
 
             if hits.isEmpty {
-                Text(index == nil ? "Готовлю поиск…" :
-                     books.isEmpty ? "На полке пока нет книг." : "Ничего не найдено.")
+                Text(index == nil ? L10n.text("Готовлю поиск…") :
+                     books.isEmpty ? L10n.text("На полке пока нет книг.") : L10n.text("Ничего не найдено."))
                     .foregroundStyle(DeckColor.muted)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -46,9 +46,9 @@ struct QuickSearchView: View {
             }
 
             HStack {
-                Text("↑↓ выбрать   ↵ открыть")
+                Text(L10n.text("↑↓ выбрать   ↵ открыть"))
                 Spacer()
-                Button("Esc закрыть") { dismiss() }.buttonStyle(.plain)
+                Button(L10n.text("Esc закрыть")) { dismiss() }.buttonStyle(.plain)
             }
             .font(.system(size: 11, design: .monospaced))
             .foregroundStyle(DeckColor.muted)
@@ -74,7 +74,7 @@ struct QuickSearchView: View {
             Text(hit.id.note == nil ? "[B]" : "[N]")
                 .font(.system(size: 11, weight: .medium, design: .monospaced))
                 .foregroundStyle(hit.highlight?.swatch ?? DeckColor.muted)
-                .accessibilityLabel(hit.id.note == nil ? "Книга" : "Заметка")
+                .accessibilityLabel(hit.id.note == nil ? L10n.text("Книга") : L10n.text("Заметка"))
             VStack(alignment: .leading, spacing: 3) {
                 Text(hit.title).font(.system(size: 13, weight: .semibold)).lineLimit(1)
                 if !hit.context.isEmpty {
@@ -114,8 +114,8 @@ struct SearchInput: NSViewRepresentable {
     var move: (Int) -> Void
     var submit: () -> Void
     var cancel: () -> Void
-    var placeholder = "Книга, заметка или цитата"
-    var label = "Поиск по библиотеке"
+    var placeholder = L10n.text("Книга, заметка или цитата")
+    var label = L10n.text("Поиск по библиотеке")
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 

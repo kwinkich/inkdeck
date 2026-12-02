@@ -20,7 +20,7 @@ struct BookSearchView: View {
             HStack(spacing: 12) {
                 Text(">").accessibilityHidden(true)
                 SearchInput(text: $query, move: move, submit: submit, cancel: { dismiss() },
-                            placeholder: "Слово или фраза", label: "Поиск по тексту книги")
+                            placeholder: L10n.text("Слово или фраза"), label: L10n.text("Поиск по тексту книги"))
                     .frame(height: 27)
                 Text("⌘F").accessibilityHidden(true)
             }
@@ -50,10 +50,10 @@ struct BookSearchView: View {
                 }
             }
             HStack {
-                Text(currentHits.count == BookTextSearch.limit ? "Первые \(BookTextSearch.limit) совпадений" :
-                        "↑↓ выбрать   ↵ перейти")
+                Text(currentHits.count == BookTextSearch.limit ? L10n.text("Первые %@ совпадений", String(describing: BookTextSearch.limit)) :
+                        L10n.text("↑↓ выбрать   ↵ перейти"))
                 Spacer()
-                Button("Esc закрыть") { dismiss() }.buttonStyle(.plain)
+                Button(L10n.text("Esc закрыть")) { dismiss() }.buttonStyle(.plain)
             }
             .font(.system(size: 11, design: .monospaced))
             .foregroundStyle(DeckColor.muted)
@@ -77,9 +77,9 @@ struct BookSearchView: View {
     }
 
     private var status: String {
-        if term.isEmpty { return "Введи слово или фразу." }
-        if searchedQuery != term { return "Ищу по всей книге…" }
-        return book.format == .pdf ? "Совпадений нет. Поиск работает по текстовому слою PDF." : "Совпадений нет."
+        if term.isEmpty { return L10n.text("Введи слово или фразу.") }
+        if searchedQuery != term { return L10n.text("Ищу по всей книге…") }
+        return book.format == .pdf ? L10n.text("Совпадений нет. Поиск работает по текстовому слою PDF.") : L10n.text("Совпадений нет.")
     }
 
     private func result(_ hit: BookTextSearch.Hit, selected: Bool) -> some View {

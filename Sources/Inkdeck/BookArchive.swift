@@ -23,7 +23,7 @@ struct BookArchive {
         try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
         guard !fm.fileExists(atPath: target.path),
               fm.createFile(atPath: target.path, contents: nil, attributes: [.posixPermissions: 0o600]) else {
-            throw InkdeckError.message("В архиве есть недопустимый или повторяющийся путь.")
+            throw InkdeckError.message(L10n.text("В архиве есть недопустимый или повторяющийся путь."))
         }
         let file = try FileHandle(forWritingTo: target)
         defer { try? file.close() }
@@ -36,10 +36,10 @@ struct BookArchive {
             written += chunk.count
         }
         guard UInt64(written) == entry.uncompressedSize, checksum == entry.checksum else {
-            throw InkdeckError.message("Архив книги повреждён.")
+            throw InkdeckError.message(L10n.text("Архив книги повреждён."))
         }
         remaining -= written
     }
 
-    static var tooLarge: InkdeckError { .message("Архив книги превышает допустимый объём распаковки.") }
+    static var tooLarge: InkdeckError { .message(L10n.text("Архив книги превышает допустимый объём распаковки.")) }
 }

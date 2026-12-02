@@ -5,14 +5,55 @@ import SwiftUI
 struct InkdeckApp: App {
     @NSApplicationDelegateAdaptor(InkdeckDelegate.self) private var delegate
     @StateObject private var commands = AppCommands()
+    @AppStorage(AppLanguage.storageKey) private var language = ""
 
     var body: some Scene {
         Window("Inkdeck", id: "inkdeck") {
-            ContentView(library: delegate.library, commands: commands)
+            if AppLanguage(rawValue: language) != nil {
+                ContentView(library: delegate.library, commands: commands)
+                    .environment(\.locale, Locale(identifier: language))
+            } else {
+                LanguageChoice { language = $0.rawValue }
+            }
         }
         .defaultSize(width: 1080, height: 740)
-        .commands { InkdeckCommands(library: delegate.library, commands: commands) }
-        Settings { AppearanceSettings() }
+        .commands {
+            if AppLanguage(rawValue: language) != nil {
+                InkdeckCommands(library: delegate.library, commands: commands)
+            }
+        }
+        Settings { AppearanceSettings().id(language) }
+    }
+}
+
+private struct LanguageChoice: View {
+    let choose: (AppLanguage) -> Void
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("[ INKDECK ]")
+                .font(.system(size: 24, weight: .bold, design: .monospaced))
+            VStack(spacing: 4) {
+                Text("Выбери язык").environment(\.locale, Locale(identifier: "ru"))
+                Text("Choose your language").environment(\.locale, Locale(identifier: "en"))
+            }
+            .font(.headline)
+            .accessibilityAddTraits(.isHeader)
+            HStack(spacing: 12) {
+                Button("Русский") { choose(.russian) }
+                    .buttonStyle(DeckButton())
+                    .environment(\.locale, Locale(identifier: "ru"))
+                Button("English") { choose(.english) }
+                    .buttonStyle(DeckButton())
+                    .environment(\.locale, Locale(identifier: "en"))
+            }
+        }
+        .padding(32)
+        .frame(minWidth: 780, minHeight: 500)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(DeckColor.type)
+        .background(DeckColor.ink)
+        .preferredColorScheme(.dark)
     }
 }
 
@@ -33,36 +74,36 @@ private struct InkdeckCommands: Commands {
 
     var body: some Commands {
         CommandGroup(after: .appInfo) {
-            Button("Проверить обновления…") {
+            Button(L10n.text("Проверить обновления…")) {
                 if let url = URL(string: "https://github.com/kwinkich/inkdeck/releases/latest") {
                     NSWorkspace.shared.open(url)
                 }
             }
-            Button("Сайт и документация") {
+            Button(L10n.text("Сайт и документация")) {
                 if let url = URL(string: "https://inkdeck.space/") {
                     NSWorkspace.shared.open(url)
                 }
             }
-            Button("Сообщить о проблеме…") {
+            Button(L10n.text("Сообщить о проблеме…")) {
                 if let url = URL(string: "https://github.com/kwinkich/inkdeck/issues") {
                     NSWorkspace.shared.open(url)
                 }
             }
         }
         CommandGroup(replacing: .newItem) {
-            Button("Добавить книги…") { library.pickBooks() }
+            Button(L10n.text("Добавить книги…")) { library.pickBooks() }
                 .keyboardShortcut("o")
-            Button("Выбрать папку с книгами…") { library.pickSource() }
-            Button("Проверить папку с книгами") { library.refreshSource() }
+            Button(L10n.text("Выбрать папку с книгами…")) { library.pickSource() }
+            Button(L10n.text("Проверить папку с книгами")) { library.refreshSource() }
                 .keyboardShortcut("r")
             Divider()
-            Button("Поиск по библиотеке…") { commands.search() }
+            Button(L10n.text("Поиск по библиотеке…")) { commands.search() }
                 .keyboardShortcut("k")
         }
-        CommandMenu("Чтение") {
-            Button("Продолжить чтение") { commands.resume() }
+        CommandMenu(L10n.text("Чтение")) {
+            Button(L10n.text("Продолжить чтение")) { commands.resume() }
                 .keyboardShortcut("r", modifiers: [.command, .shift])
-            Button("Только текст") { commands.toggleFocus() }
+            Button(L10n.text("Только текст")) { commands.toggleFocus() }
         }
     }
 }
