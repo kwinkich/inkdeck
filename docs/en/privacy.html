@@ -22,14 +22,20 @@
         <a href="privacy.html" lang="en" aria-current="page">EN</a>
       </div>
     </header>
-    <h1>Where the data goes</h1>
-    <p class="lede">Nowhere. Books and notes live in <code>~/Library/Application Support/Inkdeck/</code>. The original files stay where you put them.</p>
+    <h1>Privacy</h1>
+    <p class="lede">The Inkdeck app doesn’t collect analytics. Books and notes live in <code>~/Library/Application Support/Inkdeck/</code>. The original files stay where you put them.</p>
     <section class="note">
       <h2>Network</h2>
       <p>The app doesn't fetch books from the internet. A browser opens only if you click Site, Releases, or Report a problem.</p>
     </section>
+    <section class="note" id="website-analytics">
+      <h2>Website analytics</h2>
+      <p>If you allow analytics, this site sends Google Analytics information about page visits, traffic sources, installer clicks, and demo starts. Google Analytics uses cookies to measure site activity. <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses this data</a>. The site remembers your choice in your browser. You can change it here at any time.</p>
+      <button class="btn" type="button" data-analytics-settings>Analytics preferences</button>
+    </section>
     <footer class="foot"><a href="./">Home</a></footer>
   </div>
+  <script src="../analytics.js" defer></script>
   <script src="../snow.js"></script>
 </body>
 </html>
