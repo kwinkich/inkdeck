@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inkdeck — a Mac book reader for EPUB, FB2, PDF, and Word</title>
-  <meta name="description" content="A book reader for Mac. EPUB, FB2, PDF, and Word. Notes in the text.">
+  <meta name="description" content="Inkdeck is a free Mac book reader with a shelf, highlights, and notes. Opens EPUB, FB2, PDF, and DOCX. Local-first, no account, no telemetry.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://inkdeck.space/en/">
   <link rel="alternate" hreflang="ru" href="https://inkdeck.space/?lang=ru">
   <link rel="alternate" hreflang="en" href="https://inkdeck.space/en/">
@@ -18,10 +19,40 @@
   <meta property="og:image" content="https://inkdeck.space/assets/og-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Inkdeck — a Mac book reader">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Inkdeck — a Mac book reader">
   <meta name="twitter:description" content="EPUB, FB2, PDF, and Word. Notes in the text. Local, no account, no subscription.">
   <meta name="twitter:image" content="https://inkdeck.space/assets/og-en.png">
+  <meta name="twitter:image:alt" content="Inkdeck — a Mac book reader">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Inkdeck",
+    "applicationCategory": "BookReaderApplication",
+    "operatingSystem": "macOS 14 or later",
+    "softwareVersion": "1.0.0",
+    "description": "A Mac book reader for EPUB, FB2, PDF, and DOCX with a shelf, highlights, and notes. Local-first, no account, no telemetry.",
+    "url": "https://inkdeck.space/en/",
+    "downloadUrl": "https://github.com/kwinkich/inkdeck/releases/latest",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "inLanguage": ["en", "ru"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "kwinkich",
+      "url": "https://github.com/kwinkich"
+    },
+    "sameAs": ["https://github.com/kwinkich/inkdeck"],
+    "screenshot": "https://inkdeck.space/assets/og-en.png"
+  }
+  </script>
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../site.css">
   <script src="../language.js" defer></script>
@@ -66,7 +97,7 @@
         <p>Open a book, leave a note, and jump back to the highlighted passage.</p>
       </div>
       <a class="demo-preview" href="../assets/demo-en.mp4" data-video-label="Inkdeck demo in English">
-        <img src="../assets/demo-en.webp" alt="" width="1088" height="612" loading="lazy" decoding="async">
+        <img src="../assets/demo-en.webp" alt="Inkdeck: a book open on a Mac with a highlighted passage and a note" width="1088" height="612" loading="lazy" decoding="async">
         <span class="btn demo-play"><span aria-hidden="true">▶</span> Watch demo · 30 sec</span>
       </a>
     </section>
@@ -87,6 +118,17 @@
           <li>Continues reading where you left off</li>
           <li>Night paper</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div class="note">
+        <h2>Who it’s for</h2>
+        <p>For people who read EPUB, FB2, PDF, and DOCX books on a Mac and want highlights and notes next to the text. Inkdeck keeps books on one shelf, remembers where you stopped, and takes you back to the right quote.</p>
+      </div>
+      <div>
+        <h2>Why local-first</h2>
+        <p>Books and notes live in <code>~/Library/Application Support/Inkdeck/</code>. The app needs no account, no subscription, and sends no telemetry. The code is MIT-licensed.</p>
       </div>
     </section>
 

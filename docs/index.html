@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inkdeck — читалка книг для Mac: EPUB, FB2, PDF и Word</title>
-  <meta name="description" content="Читалка книг для Mac. EPUB, FB2, PDF и Word. Заметки в тексте.">
+  <meta name="description" content="Inkdeck — бесплатная читалка книг для Mac с полкой, выделениями и заметками. Открывает EPUB, FB2, PDF и DOCX. Локально, без аккаунта и телеметрии.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://inkdeck.space/?lang=ru">
   <link rel="alternate" hreflang="ru" href="https://inkdeck.space/?lang=ru">
   <link rel="alternate" hreflang="en" href="https://inkdeck.space/en/">
@@ -18,10 +19,40 @@
   <meta property="og:image" content="https://inkdeck.space/assets/og-ru.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Inkdeck — читалка книг для Mac">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Inkdeck — читалка книг для Mac">
   <meta name="twitter:description" content="EPUB, FB2, PDF и Word. Заметки в тексте. Локально, без регистрации и подписки.">
   <meta name="twitter:image" content="https://inkdeck.space/assets/og-ru.png">
+  <meta name="twitter:image:alt" content="Inkdeck — читалка книг для Mac">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Inkdeck",
+    "applicationCategory": "BookReaderApplication",
+    "operatingSystem": "macOS 14 or later",
+    "softwareVersion": "1.0.0",
+    "description": "Читалка книг для Mac: EPUB, FB2, PDF и DOCX. Полка, выделения и заметки. Локально, без аккаунта и телеметрии.",
+    "url": "https://inkdeck.space/",
+    "downloadUrl": "https://github.com/kwinkich/inkdeck/releases/latest",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "inLanguage": ["ru", "en"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "kwinkich",
+      "url": "https://github.com/kwinkich"
+    },
+    "sameAs": ["https://github.com/kwinkich/inkdeck"],
+    "screenshot": "https://inkdeck.space/assets/og-ru.png"
+  }
+  </script>
   <script src="language.js" data-auto-language></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="site.css">
@@ -66,7 +97,7 @@
         <p>Открой книгу, оставь заметку и вернись к выделенному фрагменту.</p>
       </div>
       <a class="demo-preview" href="assets/demo-ru.mp4" data-video-label="Демонстрация Inkdeck на русском">
-        <img src="assets/demo-ru.webp" alt="" width="1088" height="612" loading="lazy" decoding="async">
+        <img src="assets/demo-ru.webp" alt="Inkdeck: книга открыта на Mac, выделен фрагмент и добавлена заметка" width="1088" height="612" loading="lazy" decoding="async">
         <span class="btn demo-play"><span aria-hidden="true">▶</span> Посмотреть демо · 30 сек</span>
       </a>
     </section>
@@ -87,6 +118,17 @@
           <li>Продолжает чтение с того места, где остановился</li>
           <li>Ночная бумага</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div class="note">
+        <h2>Для кого</h2>
+        <p>Для тех, кто читает на Mac книги в EPUB, FB2, PDF и DOCX и хочет держать выделения и заметки рядом с текстом. Inkdeck собирает книги на одной полке, запоминает место чтения и возвращает к нужной цитате.</p>
+      </div>
+      <div>
+        <h2>Почему локально</h2>
+        <p>Книги и заметки хранятся в <code>~/Library/Application Support/Inkdeck/</code>. Приложение не требует аккаунта, не оформляет подписку и не отправляет телеметрию. Код открыт под MIT.</p>
       </div>
     </section>
 
