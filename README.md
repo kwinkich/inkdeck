@@ -12,9 +12,9 @@
 
 ## Запуск
 
-Сайт: [kwinkich.github.io/inkdeck](https://kwinkich.github.io/inkdeck/) · English: [README.en.md](README.en.md)
+Сайт: [inkdeck.space](https://inkdeck.space/) · English: [README.en.md](README.en.md)
 
-Универсальная сборка (Universal 2) предназначена для **macOS 14+ на Apple Silicon и Intel**. Скачай [Inkdeck 1.0.0](https://github.com/kwinkich/inkdeck/releases/latest). Установщик положит `Inkdeck.app` в `/Applications`. Чтобы обновиться, закрой Inkdeck, запусти новый `.pkg` поверх старой версии и снова открой приложение из «Программ». Книги, заметки и настройки сохранятся. Пакет собран локально, без подписи Developer ID и нотаризации Apple. Как открыть, если macOS ругается: [страница установки](https://kwinkich.github.io/inkdeck/install.html).
+Универсальная сборка (Universal 2) предназначена для **macOS 14+ на Apple Silicon и Intel**. Скачай [Inkdeck 1.0.0](https://github.com/kwinkich/inkdeck/releases/latest). Установщик положит `Inkdeck.app` в `/Applications`. Чтобы обновиться, закрой Inkdeck, запусти новый `.pkg` поверх старой версии и снова открой приложение из «Программ». Книги, заметки и настройки сохранятся. Пакет собран локально, без подписи Developer ID и нотаризации Apple. Как открыть, если macOS ругается: [страница установки](https://inkdeck.space/install.html).
 
 Для пересборки приложения и установщика нужны Swift, Command Line Tools и интернет при первом скачивании зависимости ZIPFoundation:
 
