@@ -265,7 +265,10 @@ struct PDFSurface: NSViewRepresentable {
 @MainActor
 private enum ReaderWebResources {
     static let dataStore = WKWebsiteDataStore.nonPersistent()
-    static let rules = Task<WKContentRuleList?, Never> {
+    static var rules: WKContentRuleList?
+
+    static func contentRules() async -> WKContentRuleList? {
+        if let rules = self.rules { return rules }
         let rules = """
         [
           {"trigger":{"url-filter":".*"},"action":{"type":"block"}},
@@ -273,9 +276,11 @@ private enum ReaderWebResources {
           {"trigger":{"url-filter":"^data:","resource-type":["image","font"]},"action":{"type":"ignore-previous-rules"}}
         ]
         """
-        return try? await WKContentRuleListStore.default().compileContentRuleList(
+        let compiled = try? await WKContentRuleListStore.default().compileContentRuleList(
             forIdentifier: "inkdeck-local-reader-v2", encodedContentRuleList: rules
         )
+        self.rules = compiled
+        return compiled
     }
 }
 
@@ -289,7 +294,7 @@ struct HTMLSurface: NSViewRepresentable {
     var paperTheme: PaperTheme = .light
     var handle: SurfaceHandle
     var onPosition: (ReadingPosition) -> Void
-    var onProtectionFailure: () -> Void = {}
+    var onLoadFailure: () -> Void
     var onLink: (Int, String?) -> Void
 
     private static let world = WKContentWorld.defaultClient
@@ -323,10 +328,10 @@ struct HTMLSurface: NSViewRepresentable {
             coordinator?.captureBookmark(complete)
         }
         Task { @MainActor [weak coordinator] in
-            let rules = await ReaderWebResources.rules.value
+            let rules = await ReaderWebResources.contentRules()
             guard let coordinator, let view = coordinator.view else { return }
             guard let rules else {
-                coordinator.parent.onProtectionFailure()
+                coordinator.failLoading()
                 return
             }
             view.configuration.userContentController.add(rules)
@@ -368,6 +373,7 @@ struct HTMLSurface: NSViewRepresentable {
         private var lastJump: UUID?
         private var navigation: WKNavigation?
         private var ready = false
+        private var failed = false
         private var pending: ReaderJump?
         private var appliedHighlights: [TextHighlight]?
         private var appliedTextLayout: BookTextLayout?
@@ -384,7 +390,7 @@ struct HTMLSurface: NSViewRepresentable {
         }
 
         func render() {
-            guard configured, let view else { return }
+            guard configured, !failed, let view else { return }
             let paperColor = NSColor(parent.paperTheme.pageColor)
             if view.underPageBackgroundColor != paperColor { view.underPageBackgroundColor = paperColor }
             if let jump = parent.jump, jump.id != lastJump {
@@ -400,12 +406,14 @@ struct HTMLSurface: NSViewRepresentable {
                 appliedTextLayout = nil
                 appliedPaperTheme = nil
                 if pending == nil { pending = ReaderJump(position: position) }
-                guard let url = chapterURL(at: position.unit) else {
-                    parent.onProtectionFailure()
+                guard let url = chapterURL(at: position.unit),
+                      FileManager.default.isReadableFile(atPath: url.path) else {
+                    failLoading()
                     return
                 }
                 loadedURL = url
                 navigation = view.loadFileURL(url, allowingReadAccessTo: pagesRoot)
+                if navigation == nil { failLoading() }
             } else if ready {
                 updatePaper(in: view)
                 updateTextLayout()
@@ -418,9 +426,33 @@ struct HTMLSurface: NSViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            guard navigation === self.navigation else { return }
+            guard !failed, let navigation, navigation === self.navigation else { return }
             ready = true
             render()
+        }
+
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            if let navigation, navigation === self.navigation { failLoading() }
+        }
+
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+            if let navigation, navigation === self.navigation { failLoading() }
+        }
+
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            failLoading()
+        }
+
+        func failLoading() {
+            guard !failed, view != nil else { return }
+            failed = true
+            ready = false
+            navigation = nil
+            // A missing file can be detected during SwiftUI's updateNSView.
+            DispatchQueue.main.async { [weak self] in
+                guard let self, view != nil else { return }
+                parent.onLoadFailure()
+            }
         }
 
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
@@ -466,8 +498,9 @@ struct HTMLSurface: NSViewRepresentable {
                 complete(Capture(position: parent.start))
                 return
             }
+            let chapter = navigation
             view.evaluateJavaScript("window.inkdeck.capture()", in: nil, in: HTMLSurface.world) { [weak self] result in
-                guard let self, loadedUnit == unit else { return }
+                guard let self, ready, navigation === chapter else { return }
                 let values = (try? result.get()) as? [String: Any] ?? [:]
                 let position = ReadingPosition(unit: unit, progress: values["progress"] as? Double ?? parent.start.progress,
                                                textOffset: values["offset"] as? Int, textLength: values["length"] as? Int)
@@ -491,8 +524,13 @@ struct HTMLSurface: NSViewRepresentable {
                 complete(parent.start)
                 return
             }
+            let chapter = navigation
+            let fallback = parent.start
             view.evaluateJavaScript("window.inkdeck.readingProgress()", in: nil, in: HTMLSurface.world) { [weak self] result in
-                guard let self, loadedUnit == unit else { return }
+                guard let self, ready, navigation === chapter else {
+                    complete(fallback)
+                    return
+                }
                 let progress = (try? result.get()) as? Double ?? parent.start.progress
                 complete(ReadingPosition(unit: unit, progress: progress))
             }

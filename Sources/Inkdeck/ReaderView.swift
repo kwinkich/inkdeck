@@ -10,6 +10,8 @@ struct ReaderView: View {
     var back: () -> Void
     @AppStorage(PaperTheme.storageKey) private var paperTheme: PaperTheme = .light
     @State private var handle = SurfaceHandle()
+    @State private var htmlSurfaceID = UUID()
+    @State private var chapterFailed = false
     @State private var jump: ReaderJump?
     @State private var showingNotes = true
     @State private var focusedNote: UUID?
@@ -131,15 +133,47 @@ struct ReaderView: View {
                        start: position, jump: jump, highlights: highlights, paperTheme: paperTheme,
                        handle: handle, onPosition: record)
         } else {
-            HTMLSurface(root: directory.appendingPathComponent("pages", isDirectory: true),
-                        chapters: book.chapters, start: position, jump: jump,
-                        highlights: highlights, textLayout: book.textLayout ?? .standard, paperTheme: paperTheme,
-                        handle: handle, onPosition: record, onProtectionFailure: {
-                            library.message = "Не удалось безопасно открыть главу. Inkdeck остановил загрузку."
-                        }) { unit, fragment in
-                jumpFromReading(to: ReadingPosition(unit: unit), fragment: fragment)
+            let surfaceID = htmlSurfaceID
+            ZStack {
+                HTMLSurface(root: directory.appendingPathComponent("pages", isDirectory: true),
+                            chapters: book.chapters, start: position, jump: jump,
+                            highlights: highlights, textLayout: book.textLayout ?? .standard, paperTheme: paperTheme,
+                            handle: handle, onPosition: record, onLoadFailure: {
+                                if htmlSurfaceID == surfaceID { chapterFailed = true }
+                            }) { unit, fragment in
+                    jumpFromReading(to: ReadingPosition(unit: unit), fragment: fragment)
+                }
+                .id(surfaceID)
+                .allowsHitTesting(!chapterFailed)
+                .accessibilityHidden(chapterFailed)
+
+                if chapterFailed {
+                    VStack(spacing: 12) {
+                        Text("Не удалось открыть главу")
+                            .font(.headline)
+                        HStack(spacing: 10) {
+                            Button("Открыть снова", action: retryChapter)
+                                .buttonStyle(DeckButton(strong: true))
+                            Button("К полке", action: backToShelf)
+                                .buttonStyle(DeckButton())
+                        }
+                    }
+                    .padding(24)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(DeckColor.panel)
+                }
             }
         }
+    }
+
+    private func retryChapter() {
+        // After a process crash, reopen at the latest saved scroll position.
+        // A pending jump may also contain a chapter fragment or search match.
+        if jump?.position != position { jump = nil }
+        locationRequest = nil
+        handle = SurfaceHandle()
+        chapterFailed = false
+        htmlSurfaceID = UUID()
     }
 
     private var toolbar: some View {
