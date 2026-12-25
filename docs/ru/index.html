@@ -77,12 +77,12 @@
     <section class="desk">
       <div>
         <h1>Читалка книг для macOS<br>EPUB, FB2, PDF, DOCX</h1>
-        <p class="lede">Для тех, кто читает на компьютере. Книги на одной полке, заметки в тексте.</p>
+        <p class="lede">Одна полка для книг, которые у вас уже есть. Выделения и заметки остаются в тексте, а всё хранится на вашем Mac. Без аккаунта, подписки и телеметрии.</p>
         <div class="actions">
           <a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/download/v1.0.0-build.19/Inkdeck-1.0.0-universal.pkg">Скачать 1.0.0</a>
           <a class="btn" href="install.html">По шагам</a>
         </div>
-        <p class="meta">macOS 14+, Apple Silicon и Intel. Сборка 19. Интерфейс на русском и английском. Бесплатно. Без подписи Developer ID.<br>SHA-256 <code>ef4afffc1af656db8ac94a3b2cb4abf7522f46d17f18db48c5cadb02dcb99f4e</code></p>
+        <p class="meta">macOS 14+, Apple Silicon и Intel. Сборка 19. Интерфейс на русском и английском. Бесплатно. Установщик не подписан Apple — <a href="install.html">вот почему и как проверить файл</a>.<br>SHA-256 <code>ef4afffc1af656db8ac94a3b2cb4abf7522f46d17f18db48c5cadb02dcb99f4e</code></p>
       </div>
       <aside class="ticket">
         <div class="row"><span>КАТАЛОГ</span><span>1.0.0</span></div>
@@ -118,6 +118,7 @@
           <li>Ищет по книге и по всей полке</li>
           <li>Собирает коллекции</li>
           <li>Продолжает чтение с того места, где остановился</li>
+          <li>Экспортирует заметки в Markdown, TXT и JSON</li>
           <li>Ночная бумага</li>
         </ul>
       </div>
@@ -131,6 +132,54 @@
       <div>
         <h2>Почему локально</h2>
         <p>Книги и заметки хранятся в <code>~/Library/Application Support/Inkdeck/</code>. Приложение не требует аккаунта, не оформляет подписку и не отправляет телеметрию. Код открыт под MIT.</p>
+      </div>
+    </section>
+
+
+    <section class="cols">
+      <div class="note">
+        <h2>Почему не Apple Books или Preview?</h2>
+        <p>Apple Books удобен для покупок, но FB2 не открывает. В Preview и Acrobat заметки — аннотации документа. Конвертация FB2 в EPUB работает, но каждая книга проходит лишний шаг. Inkdeck открывает файлы как есть и держит заметки в тексте.</p>
+      </div>
+      <div class="note">
+        <h2>Кто это сделал?</h2>
+        <p>Inkdeck делает <a href="https://github.com/kwinkich">kwinkich</a>. Бесплатно, код открыт под MIT. Исходники, релизы и багтрекер — на <a href="https://github.com/kwinkich/inkdeck">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div class="note">
+        <h2>Вопросы</h2>
+        <h3>Это правда бесплатно?</h3>
+        <p>Да. Без аккаунта, подписки и платных функций.</p>
+        <h3>Где хранятся книги и заметки?</h3>
+        <p>На вашем Mac, в <code>~/Library/Application Support/Inkdeck/</code>. На сервер ничего не отправляется.</p>
+        <h3>Можно вывезти заметки?</h3>
+        <p>Да. Экспорт в Markdown, TXT и JSON-архив. Markdown открывается в Obsidian, Bear и любом редакторе.</p>
+        <h3>Есть синхронизация с телефоном?</h3>
+        <p>Нет. Облака нет. Библиотеку можно перенести JSON-архивом или своим бэкапом.</p>
+      </div>
+      <div class="note">
+        <h2>&nbsp;</h2>
+        <h3>Как добавить свою библиотеку?</h3>
+        <p>Перетащить файлы на полку или указать папку. Подпапки сканируются тоже.</p>
+        <h3>А сканы PDF?</h3>
+        <p>Открываются, но выделения и поиск работают только при текстовом слое. OCR в Inkdeck нет.</p>
+        <h3>Почему macOS ругается при установке?</h3>
+        <p>Установщик не подписан Apple. Причина, шаги и проверка файла — на <a href="install.html">странице установки</a>.</p>
+        <h3>Куда писать о багах?</h3>
+        <p>В <a href="https://github.com/kwinkich/inkdeck/issues">GitHub Issues</a>. Новые сборки появляются в <a href="https://github.com/kwinkich/inkdeck/releases">Releases</a>.</p>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div>
+        <h2>Следующая книга — в одном месте</h2>
+        <div class="actions">
+          <a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/download/v1.0.0-build.19/Inkdeck-1.0.0-universal.pkg">Скачать 1.0.0</a>
+          <a class="btn" href="install.html">По шагам</a>
+        </div>
+        <p class="meta">macOS 14+, Apple Silicon и Intel. Бесплатно, открытый код, без аккаунта.</p>
       </div>
     </section>
 
