@@ -35,10 +35,19 @@
   const current = new URL(location.href);
   const requested = current.searchParams.get("lang");
 
+  // Keep campaign parameters (utm_*) across the language redirect so
+  // analytics can still attribute the visit to its source.
+  function redirect(pathname) {
+    const params = new URLSearchParams(current.search);
+    params.delete("lang");
+    const query = params.toString();
+    location.replace(pathname + (query ? `?${query}` : "") + current.hash);
+  }
+
   if (requested === "ru") {
     remember("ru");
     if (!current.pathname.startsWith("/ru/")) {
-      location.replace(russianPath(current.pathname) + current.hash);
+      redirect(russianPath(current.pathname));
     }
     return;
   }
@@ -46,7 +55,7 @@
   if (requested === "en") {
     remember("en");
     if (current.pathname.startsWith("/ru/")) {
-      location.replace(englishPath(current.pathname) + current.hash);
+      redirect(englishPath(current.pathname));
     }
     return;
   }
@@ -64,5 +73,5 @@
   if ((preferred || browserLanguage) !== "ru") return;
   if (current.pathname.startsWith("/ru/")) return;
 
-  location.replace("/ru/" + current.hash);
+  redirect("/ru/");
 })();

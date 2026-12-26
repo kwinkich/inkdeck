@@ -34,16 +34,21 @@
     }
 
     if (!tagAdded) {
+      // Consent Mode order matters: denied defaults first, then the
+      // visitor's granted choice as an update, then config/page_view.
       gtag("consent", "default", {
-        analytics_storage: "granted",
+        analytics_storage: "denied",
         ad_storage: "denied",
         ad_user_data: "denied",
         ad_personalization: "denied",
       });
+      gtag("consent", "update", { analytics_storage: "granted" });
       gtag("js", new Date());
       gtag("config", measurement, {
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
+        // Open any page with ?ga_debug=1 to verify events in GA DebugView.
+        debug_mode: new URLSearchParams(location.search).has("ga_debug"),
       });
       const script = document.createElement("script");
       script.async = true;
@@ -60,9 +65,33 @@
     const link = event.target.closest("a[href]");
     if (!link) return;
     const url = new URL(link.href);
+    const pageLanguage = document.documentElement.lang;
     if (url.origin === "https://github.com" &&
         /^\/kwinkich\/inkdeck\/releases\/download\/[^/]+\/[^/]+\.pkg$/.test(url.pathname)) {
-      gtag("event", "download_click", { link_url: url.origin + url.pathname });
+      gtag("event", "download_click", {
+        link_url: url.origin + url.pathname,
+        page_language: pageLanguage,
+        transport_type: "beacon",
+      });
+      return;
+    }
+    // Other exits that matter for a free product: GitHub code/releases
+    // and the demo-books archive. Enhanced measurement click events
+    // were not showing up, so send these explicitly.
+    if (url.origin === "https://github.com" &&
+        /^\/kwinkich\/inkdeck(\/|$)/.test(url.pathname)) {
+      gtag("event", "github_click", {
+        link_url: url.origin + url.pathname,
+        page_language: pageLanguage,
+        transport_type: "beacon",
+      });
+    } else if (url.origin === location.origin &&
+               /\.zip$/.test(url.pathname)) {
+      gtag("event", "demo_books_click", {
+        link_url: url.origin + url.pathname,
+        page_language: pageLanguage,
+        transport_type: "beacon",
+      });
     }
   }
 
