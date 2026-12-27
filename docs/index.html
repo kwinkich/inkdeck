@@ -77,12 +77,12 @@
     <section class="desk">
       <div>
         <h1>Read books on your Mac<br>EPUB, FB2, PDF, DOCX</h1>
-        <p class="lede">For people who read on a computer. Books on one shelf, notes in the text.</p>
+        <p class="lede">One shelf for the books you already have. Highlights and notes stay in the text, and everything lives on your Mac. No account, no subscription, no telemetry.</p>
         <div class="actions">
           <a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/download/v1.0.0-build.19/Inkdeck-1.0.0-universal.pkg">Download 1.0.0</a>
           <a class="btn" href="install.html">Step by step</a>
         </div>
-        <p class="meta">macOS 14+, Apple Silicon and Intel. Build 19. English and Russian interface. Free. No Developer ID signature.<br>SHA-256 <code>ef4afffc1af656db8ac94a3b2cb4abf7522f46d17f18db48c5cadb02dcb99f4e</code></p>
+        <p class="meta">macOS 14+, Apple Silicon and Intel. Build 19. English and Russian interface. Free. The installer is not signed by Apple — <a href="install.html">here is why, and how to verify the file</a>.<br>SHA-256 <code>ef4afffc1af656db8ac94a3b2cb4abf7522f46d17f18db48c5cadb02dcb99f4e</code></p>
       </div>
       <aside class="ticket">
         <div class="row"><span>CATALOG</span><span>1.0.0</span></div>
@@ -118,6 +118,7 @@
           <li>Searches a book and the whole shelf</li>
           <li>Groups books into collections</li>
           <li>Continues reading where you left off</li>
+          <li>Exports notes to Markdown, TXT and JSON</li>
           <li>Night paper</li>
         </ul>
       </div>
@@ -131,6 +132,54 @@
       <div>
         <h2>Why local-first</h2>
         <p>Books and notes live in <code>~/Library/Application Support/Inkdeck/</code>. The app needs no account, no subscription, and sends no telemetry. The code is MIT-licensed.</p>
+      </div>
+    </section>
+
+
+    <section class="cols">
+      <div class="note">
+        <h2>Why not Apple Books or Preview?</h2>
+        <p>Apple Books is fine for buying books, but it does not open FB2. Preview and Acrobat treat notes as document annotations. Converting FB2 to EPUB works, but every book takes an extra step. Inkdeck opens the files as they are and keeps notes in the text.</p>
+      </div>
+      <div class="note">
+        <h2>Who made this?</h2>
+        <p>Inkdeck is made by <a href="https://github.com/kwinkich">kwinkich</a>. It is free and open source under MIT. The code, releases and issue tracker are on <a href="https://github.com/kwinkich/inkdeck">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div class="note">
+        <h2>Questions</h2>
+        <h3>Is it really free?</h3>
+        <p>Yes. No account, no subscription, no paid features.</p>
+        <h3>Where do books and notes live?</h3>
+        <p>On your Mac, in <code>~/Library/Application Support/Inkdeck/</code>. Nothing is sent to a server.</p>
+        <h3>Can I take my notes out?</h3>
+        <p>Yes. Notes export to Markdown, TXT and a JSON archive. Markdown opens in Obsidian, Bear or any text editor.</p>
+        <h3>Does it sync with my phone?</h3>
+        <p>No. There is no cloud. Move the library with the JSON archive or your own backup.</p>
+      </div>
+      <div class="note">
+        <h2>&nbsp;</h2>
+        <h3>How do I add my library?</h3>
+        <p>Drag files onto the shelf, or point Inkdeck at a folder. Subfolders are scanned too.</p>
+        <h3>What about scanned PDFs?</h3>
+        <p>They open, but highlights and search need a text layer. Inkdeck does not run OCR.</p>
+        <h3>Why does macOS warn me at install?</h3>
+        <p>The installer is not signed by Apple. The reason, the steps and how to verify the file are on the <a href="install.html">install page</a>.</p>
+        <h3>Where do I report a bug?</h3>
+        <p>In <a href="https://github.com/kwinkich/inkdeck/issues">GitHub Issues</a>. New builds appear in <a href="https://github.com/kwinkich/inkdeck/releases">Releases</a>.</p>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div>
+        <h2>Read the next book in one place</h2>
+        <div class="actions">
+          <a class="btn strong" href="https://github.com/kwinkich/inkdeck/releases/download/v1.0.0-build.19/Inkdeck-1.0.0-universal.pkg">Download 1.0.0</a>
+          <a class="btn" href="install.html">Step by step</a>
+        </div>
+        <p class="meta">macOS 14+, Apple Silicon and Intel. Free, open source, no account.</p>
       </div>
     </section>
 
